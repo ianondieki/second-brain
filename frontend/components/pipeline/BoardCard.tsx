@@ -44,10 +44,9 @@ export function BoardCard({
       data-engagement={item.id}
       data-stalled={item.stalled ? "" : undefined}
       className={cn(
-        "relative flex min-w-0 flex-col gap-2.5 rounded-panel border border-line bg-field p-3.5",
-        "transition-[border-color] duration-(--motion-fast) hover:border-accent-line",
+        "lit relative flex min-w-0 flex-col gap-2.5 rounded-panel border border-line bg-field p-3.5 shadow-card",
+        "transition-[border-color,box-shadow,transform,--spot-a] duration-(--motion-fast) hover:-translate-y-0.5 hover:border-accent-line hover:shadow-overlay motion-reduce:transform-none",
         "has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-accent",
-        ours && "shadow-card",
       )}
     >
       {/* Under its column's h3. */}

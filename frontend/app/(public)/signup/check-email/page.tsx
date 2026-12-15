@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { AuthShell } from "@/components/AuthShell";
 import { IntlScope } from "@/components/IntlScope";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { Still } from "@/components/ui/Still";
 
 import { CheckEmail } from "./CheckEmail";
 
@@ -20,7 +21,7 @@ export default async function CheckEmailPage({ searchParams }: PageProps<"/signu
     <AuthShell photo="signUp">
       <PageHeader title={t("title")} />
       <IntlScope namespaces={["checkEmail", "errors"]}>
-        <CheckEmail kind={kind} />
+        <CheckEmail kind={kind} art={<Still kind="waiting" seed="check-email" className="mt-4 max-w-72" />} />
       </IntlScope>
     </AuthShell>
   );

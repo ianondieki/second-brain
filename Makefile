@@ -3,7 +3,7 @@
 # make check never reaches a real LLM, email, WhatsApp or payment provider (AC-SEC-5): tests are fenced by
 # backend/tests/egress.py, and CI runs the same targets inside infra/ci/egress-lock.sh.
 
-COMPOSE = docker compose --env-file infra/.env -f infra/docker-compose.dev.yml
+COMPOSE = docker compose --env-file infra/.env -f infra/docker-compose.dev.yml $(addprefix -f ,$(wildcard infra/docker-compose.mailpit-relay.yml))
 LEGACY_PY ?= python
 UV = uv
 # The local demo (infra/demo/demo.py, standard-library Python): the same commands on Windows, macOS and Linux.

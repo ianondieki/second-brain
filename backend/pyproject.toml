@@ -28,6 +28,7 @@ dependencies = [
     "asn1crypto>=1.5.1",
     "reportlab>=5.0.1",
     "boto3>=1.43.103",
+    "pyjwt[crypto]>=2.10",
 ]
 
 [dependency-groups]

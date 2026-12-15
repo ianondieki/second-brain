@@ -9,7 +9,8 @@ import { ALL_PHOTOS, CREDITED, photo } from "./photos";
 // shown anywhere is credited.
 describe("photographs by role and size", () => {
   it("greets by the time of day with the index's greeting roles", () => {
-    expect(greetingPhoto("morning").slug).toBe("nairobi-morning");
+    // No photograph holds the morning role now (the one that did showed an animal: P29): the interim skyline serves it.
+    expect(greetingPhoto("morning").slug).toBe("nairobi-skyline");
     expect(greetingPhoto("afternoon").role).toBe("greeting-afternoon");
     expect(greetingPhoto("evening").slug).toBe("nairobi-golden-hour");
   });

@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 
 import { DevNav } from "@/components/DevNav";
 import { SignedInShell } from "@/components/SignedInShell";
+import { FeatureRow } from "@/components/ui/FeatureRow";
 import { PageHero } from "@/components/ui/PageHero";
 import { requireMe } from "@/lib/api/server";
 import { homeFor } from "@/lib/auth/routing";
@@ -26,7 +27,11 @@ export default async function CompaniesPage({ searchParams }: PageProps<"/dev/co
   const me = await requireMe();
   const home = homeFor(me.side);
   if (home !== "/dev") redirect(home);
-  const [t, te] = await Promise.all([getTranslations("companies"), getTranslations("eyebrow")]);
+  const [t, te, tf] = await Promise.all([
+    getTranslations("companies"),
+    getTranslations("eyebrow"),
+    getTranslations("featureRows.companies"),
+  ]);
   const filters = parseFilters(await searchParams);
   const [browse, { niches, filterOptions }] = await Promise.all([browseDirectory(filters), directoryOptions()]);
   const hasResults = browse.kind === "page" && countOrgs(browse.page) > 0;
@@ -36,6 +41,15 @@ export default async function CompaniesPage({ searchParams }: PageProps<"/dev/co
       <div className="max-w-4xl">
         <PageHero eyebrow={te("companies")} title={t("title")} lead={t("lead")} />
       </div>
+      <FeatureRow
+        className="mb-6 max-w-4xl"
+        label={tf("label")}
+        items={[
+          { icon: "shield", title: tf("a.title"), text: tf("a.text") },
+          { icon: "clock", title: tf("b.title"), text: tf("b.text") },
+          { icon: "building", title: tf("c.title"), text: tf("c.text") },
+        ]}
+      />
       {/* The search and its filters as one control surface, as on Discover. */}
       <div className="max-w-4xl rounded-panel border border-line bg-field p-4 sm:p-5">
         <DirectoryFilters filters={filters} niches={niches} options={filterOptions} showClear={hasResults} />

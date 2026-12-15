@@ -43,7 +43,11 @@
     "reviewP28tr": "[[COPY-REVIEW]] [[SW-REVIEW]] P28 track D (REQ-AUD-01): transparency.* (ukurasa wa umma /transparency: alama za kila siku zilizotiwa sahihi juu ya historia ya ukaguzi kwa maneno rahisi; jinsi ya kukagua cheti, na kiungo cha /verify; alama ya karibuni, siku zilizopita, funguo za sahihi na hali yake; hali tupu kabla ya siku ya kwanza kamili na hali mbili za \"hazikupakia\"), landing.footer.transparency (kiungo cha sehemu ya chini) na verify.transparency (mstari mmoja chini ya paneli ya /verify). Hakuna dai kwamba kitu hakiwezi kubadilishwa: maneno ni kwamba badiliko hufanya alama zisikubaliane. Mzunguko wa 1 wa ukaguzi: lead inahusu tu matukio yaliyorekodiwa kabla alama haijachukuliwa; howTo inasema /verify inakagua alama, sahihi na muhuri wa muda wa cheti chenyewe; keysLead inataja maandishi yaliyotiwa sahihi kamili; signatureFor inataja siku; verify.transparency imeandikwa upya. transparency.emptyPublicDemo (the public demo's empty state, P28) [[COPY-REVIEW]] [[SW-REVIEW]]",
     "reviewP28pd": "[[COPY-REVIEW]] [[SW-REVIEW]] P28-PD (REQ-FND-04; D-71), rasimu ya Kiswahili kwa ukaguzi wa mzungumzaji asilia: publicDemo.* (onyesho la umma: tangazo la kila ukurasa, kitufe cha kulificha; kichaguzi cha watu kwenye /login, majina ya majukumu, kitufe \"Endelea kama {name}\", mistari ya makosa, mstari na \"Jaribu tena\" watu wasipopakiwa; mstari chini ya kila jina ni publicDemo.about.* (moja kwa kila jukumu), anachofanya mtu huyo, hujengwa kwenye wavuti kwa kila lugha ({org} ni jina la shirika bila \"(fixture)\"; angalia upatanisho wa \"wa {org}\" katika about.org_admin na \"ushauri\" kwa recommendations katika about.org_reviewer); mistari ya vidhibiti vilivyozimwa; \"Jaribu onyesho\" kwenye ukurasa wa mwanzo; \"Badilisha mtu\" badala ya \"Toka\"), errors.public_demo_locked, errors.public_demo_limit na ideaEditor.problem.demoLimit (kikomo cha kila siku cha matoleo yaliyochapishwa katika onyesho la umma); marekebisho ya ukaguzi: publicDemo.changeLocked chini ya mpangilio ambao hali yake bado ipo (Usalama: hatua mbili za kuingia zimewashwa, kuzibadilisha kumezimwa) na publicDemo.decideLocked katika sehemu za uamuzi za wafanyakazi, ili mstari usisomeke kama hali ya kipengele; neno moja kwa kitendo: \"mtu (wa onyesho)\" kila mahali (signupAction \"Chagua mtu wa onyesho\", pickerLead, personasLabel, unavailable, \"Badilisha mtu\"); \"03:00 EAT\" katika publicDemo.banner imeandikwa moja kwa moja: hubadilika pamoja na RESET_HOUR_EAT katika infra/demo/space/run.py, kwa en na sw (docs/runbooks/public-demo.md)",
     "reviewP28c": "[[COPY-REVIEW]] [[SW-REVIEW]] P28-C/D2 (REQ-TEN-02, REQ-ENG-17): orgTeam.* (Organisation › Team: the members with their role chips, at most two, the rest named after them as orgTeam.alsoRoles; the organisation's verification level; open invitations; the default reviewer per niche; the escalation contact), teamAdmin.* (the Team page's forms: invite with roles and their one-line hints, resend, revoke, change roles, remove with its in-place question, the niche defaults and escalation selects, and the API's refusals in words), shell.team (the account menu's link to the Team page on organisation screens, and the command palette's), portal.eyebrow.team, invitation.* (the /invitations/{token} page: the organisation's invitation, sign in or create an account, the dead and too-many-tries pages), invitationAccept.* (its Accept button and refusals; the email mismatch names nothing about the invited address), engagements.exportCsv, engagements.csvOff, engagements.csvOffUnknown (the Engagements list's CSV download, or the plan that has it), orgTeam.inviteDemoLocked, orgHome.teamMember, invitationAccept.switchAccount, invitationAccept.signingOut",
-    "reviewP28a": "[[COPY-REVIEW]] [[SW-REVIEW]] P28 tracks A and B (REQ-ENG-06, REQ-NOT-05): procurement.* (njia ya ununuzi ya taasisi ya umma: majina ya njia tano na sentensi moja chini ya kila moja, bila kutaja sheria; kichwa na lebo za kipande cha kifuatiliaji; maneno ya karatasi ya kuchagua njia, kaunta, tarehe ya mawasiliano, Thibitisha, makosa mawili), trackerActions.command.choose_route, trackerActions.refusal.justificationRequired na invalidJustification, trackerActions.approve.leadPublic, tracker.event.choose_route na tracker.history.route, tracker.turn.admins and tracker.waitingAdmin, tracker.escalated, tracker.subStages na tracker.subStage, tracker.stage.* (majina ya hatua: chini ya kundi la sasa na kwenye mstari wa tracker.stageNow). Translated by the build agent; a Swahili speaker should review the procurement terms (ununuzi, zabuni, ombi la bei, mkataba wa maelewano) against the wording county governments use. Jina la hatua ni \"Njia ya ununuzi\": \"imeamuliwa\" (jina la spec) lilisomeka kama tayari imeamuliwa wakati bado inasubiri [[SW-REVIEW]]. tracker.event.approveToRoute: idhini ya taasisi ya umma inayoelekea njia ya ununuzi (3b)."
+    "reviewP28a": "[[COPY-REVIEW]] [[SW-REVIEW]] P28 tracks A and B (REQ-ENG-06, REQ-NOT-05): procurement.* (njia ya ununuzi ya taasisi ya umma: majina ya njia tano na sentensi moja chini ya kila moja, bila kutaja sheria; kichwa na lebo za kipande cha kifuatiliaji; maneno ya karatasi ya kuchagua njia, kaunta, tarehe ya mawasiliano, Thibitisha, makosa mawili), trackerActions.command.choose_route, trackerActions.refusal.justificationRequired na invalidJustification, trackerActions.approve.leadPublic, tracker.event.choose_route na tracker.history.route, tracker.turn.admins and tracker.waitingAdmin, tracker.escalated, tracker.subStages na tracker.subStage, tracker.stage.* (majina ya hatua: chini ya kundi la sasa na kwenye mstari wa tracker.stageNow). Translated by the build agent; a Swahili speaker should review the procurement terms (ununuzi, zabuni, ombi la bei, mkataba wa maelewano) against the wording county governments use. Jina la hatua ni \"Njia ya ununuzi\": \"imeamuliwa\" (jina la spec) lilisomeka kama tayari imeamuliwa wakati bado inasubiri [[SW-REVIEW]]. tracker.event.approveToRoute: idhini ya taasisi ya umma inayoelekea njia ya ununuzi (3b).",
+    "reviewPulse": "[[COPY-REVIEW]] Your pulse (REQ-UX-01): devHome.pulse.* (the home card with the Nairobi clock and the chart that turns through bars, line, area and a ring: title, clock caption, the four form names, the chart caption, the example label shown while the person has no action yet, the pause label, the hidden table's words), in en and sw",
+    "reviewEmptyNotes": "[[COPY-REVIEW]] Empty-state notes (P29): emptyNotes.* (the explainer card beside the photograph on four empty screens: Engagements, My ideas, Home's engagements, Recommended niches; a title and three short paragraphs each), in en and sw. A plain description of how the screens work, with no claim about protection, pricing or legal effect",
+    "reviewFeatureRows": "[[COPY-REVIEW]] Feature rows (P29): featureRows.* (three short points under the Companies and Discover headings: a title and a sentence each), in en and sw. Plain descriptions of what the screens show; no claim about protection, pricing or legal effect",
+    "reviewAUTH03": "[[COPY-REVIEW]] REQ-AUTH-03 (D-74): login.clerkOr/clerkOpen/clerkHint/clerkWorking/clerkBack and signup.clerkOr/clerkOpen/clerkHint/clerkWorking/clerkBack (the optional Clerk sign-in under the email form; \"Back\" returns to the page's own form, which is hidden while Clerk is open), errors.clerk_token_invalid, clerk_email_unverified, clerk_no_account, clerk_failed, clerk_unavailable (POST /api/auth/clerk/exchange), in en and sw"
   },
   "app": {
     "name": "Wazo",
@@ -354,7 +358,12 @@
     "haveAccount": "Tayari una akaunti? <login>Ingia</login>",
     "invitationLead": "Unafungua akaunti ili ujiunge na {org}. Tumia anwani ya barua pepe ambayo mwaliko ulitumwa kwake.",
     "invitationGone": "Kiungo hiki cha mwaliko hakifanyi kazi tena. Muombe aliyekualika akutumie kingine.",
-    "plainSignup": "Fungua akaunti bila mwaliko"
+    "plainSignup": "Fungua akaunti bila mwaliko",
+    "clerkOr": "Au",
+    "clerkOpen": "Jisajili kwa njia nyingine",
+    "clerkHint": "Chagua aina ya akaunti na ukubali masharti hapo juu, kisha uunde njia yako ya kuingia kwa msimbo wa barua pepe au akaunti iliyounganishwa.",
+    "clerkWorking": "Tunafungua akaunti yako…",
+    "clerkBack": "Rudi kwenye fomu ya kujisajili"
   },
   "orgKind": {
     "company": "Kampuni",
@@ -389,7 +398,8 @@
     "resend": "Tuma kiungo tena",
     "resending": "Inatuma…",
     "resent": "Ombi limepokelewa. Ikiwa kiungo kingine kinaweza kutumwa, kitafika ndani ya dakika chache. Angalia pia folda ya barua taka.",
-    "backToLogin": "Rudi kwenye kuingia"
+    "backToLogin": "Rudi kwenye kuingia",
+    "sameBrowser": "Fungua kiungo kwenye kivinjari hiki hiki ili ukurasa huu uendelee wenyewe."
   },
   "login": {
     "title": "Ingia",
@@ -398,7 +408,12 @@
     "submitting": "Inaingia…",
     "magicLink": "Nitumie kiungo cha kuingia kwa barua pepe",
     "magicLinkSending": "Inatuma kiungo…",
-    "noAccount": "Mgeni hapa? <signup>Fungua akaunti</signup>"
+    "noAccount": "Mgeni hapa? <signup>Fungua akaunti</signup>",
+    "clerkOr": "Au",
+    "clerkOpen": "Endelea kwa njia nyingine",
+    "clerkHint": "Ingia kwa msimbo uliotumwa kwa barua pepe au kwa akaunti iliyounganishwa. Utaingia kwenye akaunti ileile ya barua pepe yako.",
+    "clerkWorking": "Tunakuingiza…",
+    "clerkBack": "Rudi kwa barua pepe na nenosiri"
   },
   "link": {
     "title": "Tunakuingiza",
@@ -627,7 +642,12 @@
     "generic": "Kuna tatizo. Jaribu tena baada ya muda mfupi.",
     "network": "Hatukuweza kufikia seva. Angalia muunganisho wako, kisha ujaribu tena.",
     "public_demo_locked": "Hili limezimwa katika onyesho la umma.",
-    "public_demo_limit": "Onyesho la umma huchapisha hadi matoleo 20 kwa siku kwa kila akaunti. Jaribu tena kesho."
+    "public_demo_limit": "Onyesho la umma huchapisha hadi matoleo 20 kwa siku kwa kila akaunti. Jaribu tena kesho.",
+    "clerk_token_invalid": "Kuingia huko hakukufaulu. Jaribu tena.",
+    "clerk_email_unverified": "Thibitisha anwani yako ya barua pepe kwenye huduma ya kuingia kwanza, kisha ujaribu tena.",
+    "clerk_no_account": "Bado hakuna akaunti ya barua pepe hiyo. Fungua akaunti ili kuendelea.",
+    "clerk_failed": "Akaunti hiyo haiwezi kuingia kwa njia hii. Tumia barua pepe na nenosiri lako, au kiungo cha barua pepe.",
+    "clerk_unavailable": "Huduma ya kuingia haijibu. Jaribu tena, au tumia barua pepe na nenosiri lako."
   },
   "errorPage": {
     "title": "Ukurasa huu haukupakia",
@@ -1029,6 +1049,7 @@
     "title": "Makampuni",
     "lead": "Pata mashirika yanayofanya kazi katika fani yako, na uone kila moja limethibitishwa kwa kiwango gani kabla ya kuwasilisha wazo.",
     "searchLabel": "Tafuta kwa jina",
+    "viewProfile": "Tazama wasifu",
     "filters": "Vichujio",
     "filtersChosen": "Vichujio (vilivyochaguliwa: {count})",
     "nicheLabel": "Fani",
@@ -2185,6 +2206,19 @@
   },
   "devHome": {
     "lead": "Kinachokusubiri sasa, kisha mengine yote.",
+    "pulse": {
+      "title": "Mapigo yako",
+      "clock": "Saa ya Nairobi",
+      "chartLabel": "Mwonekano wa chati",
+      "form": { "bars": "Nguzo", "line": "Mstari", "area": "Eneo", "donut": "Pete" },
+      "perWeek": "Vitendo vyako kwa wiki, wiki 8 zilizopita",
+      "byKind": "Vitendo vyako kwa aina",
+      "example": "Takwimu za mfano. Zako huonekana unapofanya kazi.",
+      "pause": "Simamisha mwendo",
+      "tableCaption": "Vitendo vyako kwa wiki",
+      "weekHeader": "Wiki inayoanza",
+      "actionsHeader": "Vitendo"
+    },
     "newProposal": "Pendekezo jipya",
     "needsYou": "Kinakusubiri",
     "others": "Ushirikiano wako mwingine",
@@ -4828,6 +4862,48 @@
         "route": "Chagua njia ya ununuzi.",
         "justificationLong": "Sababu isizidi herufi 1,000."
       }
+    }
+  },
+  "featureRows": {
+    "companies": {
+      "label": "Jinsi saraka linavyosaidia",
+      "a": { "title": "Ona kiwango cha uthibitisho", "text": "Kila kadi inaonyesha kama shirika limeorodheshwa tu, limekaguliwa au limethibitishwa kikamilifu." },
+      "b": { "title": "Jua wanavyojibu haraka", "text": "Shirika likiwa na rekodi, muda wake wa kawaida wa kujibu unaonekana kwenye kadi yake." },
+      "c": { "title": "Fungua ukurasa, kisha uwasilishe", "text": "Ukurasa wa kampuni unaonyesha nyanja na kaunti yake, ili uwasilishe wazo linalofaa." }
+    },
+    "discover": {
+      "label": "Jinsi Gundua inavyosaidia",
+      "a": { "title": "Fuata yanayopanda", "text": "Matatizo yanapangwa kwa kasi ambayo watu wanayaibua wiki hii." },
+      "b": { "title": "Angalia vyanzo", "text": "Kila tatizo linaonyesha liliporipotiwa, ili uyasome mwenyewe." },
+      "c": { "title": "Anza kutoka kwa tatizo", "text": "Mbofyo mmoja hugeuza tatizo kuwa rasimu ya kwanza ya pendekezo lako." }
+    }
+  },
+  "emptyNotes": {
+    "pause": "Simamisha kusogeza",
+    "play": "Endelea kusogeza",
+    "engagements": {
+      "title": "Ushirikiano ni nini",
+      "p1": "Ushirikiano huanza kampuni inapojibu wazo ulilowasilisha. Kuanzia hapo, wewe na kampuni mnafuata hatua zile zile tano.",
+      "p2": "Kila hatua ina tarehe ya mwisho na ukumbusho, kwa hiyo hakuna anayelazimika kufuatilia. Zamu yako ikifika, inaonekana kwanza kwenye ukurasa wako wa nyumbani.",
+      "p3": "Fungua ushirikiano uone hatua yake, tarehe yake ya mwisho na ujumbe kati yako na kampuni."
+    },
+    "ideas": {
+      "title": "Wazo hufanyaje kazi",
+      "p1": "Andika wazo kwa sehemu mbili: muhtasari mfupi wa wazi kwanza, kisha maelezo ya siri.",
+      "p2": "Liweke kama rasimu unapolifanyia kazi. Unaweza kurudi na kulimaliza baadaye.",
+      "p3": "Likiwa tayari, liwasilishe kwa kampuni kutoka ukurasa wa wazo. Jibu la kampuni huanzisha ushirikiano."
+    },
+    "homeEngagements": {
+      "title": "Ushirikiano unaonekana wapi",
+      "p1": "Ukiwasilisha wazo na kampuni ikajibu, mazungumzo yanaonekana hapa pamoja na hatua na tarehe yake ya mwisho.",
+      "p2": "Ule unaokuhitaji kwanza umeorodheshwa juu.",
+      "p3": "Bado huna ushirikiano? Anza na wazo: liandike, kisha uliwasilishe kutoka ukurasa wake."
+    },
+    "niches": {
+      "title": "Kwa nini sekta ni muhimu",
+      "p1": "Sekta zinaiambia Wazo ni aina gani ya matatizo unayopenda kutatua, kama kilimo, afya au huduma za kifedha.",
+      "p2": "Chagua sekta 3 hadi 5. Matatizo yanayolingana nazo yanapendekezwa kwako hapa.",
+      "p3": "Hadi uchague, orodha hii hubaki tupu, kwa hiyo ndiyo njia ya haraka ya kupata mapendekezo yenye manufaa."
     }
   }
 }

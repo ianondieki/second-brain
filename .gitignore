@@ -48,3 +48,11 @@ docs/demo/video/
 # The local demo's generated secrets (infra/demo/demo.py writes them on first run; never commit)
 infra/demo/.env
 infra/demo/*.env
+
+# Office lock files (they hold the editing account name)
+~$*
+
+# Mailpit relay credentials for sending dev mail to a real inbox (never commit)
+infra/docker-compose.mailpit-relay.yml
+infra/mailpit-relay.yml
+infra/mailpit-relay-ca.pem

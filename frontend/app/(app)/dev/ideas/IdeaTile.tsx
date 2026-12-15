@@ -30,12 +30,14 @@ export function IdeaTile({ item }: { item: MyProposalItem }) {
         aria-labelledby={titleId}
         data-idea={item.id}
         className={
-          "card-sub relative min-w-0 rounded-panel border border-line bg-field transition-[border-color,box-shadow] duration-(--motion-fast) " +
-          "hover:border-accent-line hover:shadow-card has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-accent"
+          "card-sub lit relative min-w-0 rounded-panel border border-line bg-field shadow-card transition-[border-color,box-shadow,transform,--spot-a] duration-(--motion-fast) hover:-translate-y-0.5 hover:border-accent-line hover:shadow-overlay motion-reduce:transform-none " +
+          "has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-accent"
         }
       >
         <div className="min-w-0">
-          <NicheBand niche={item.niche?.slug} className="h-16 rounded-t-[15px] rounded-b-none" />
+          <div className="relative rounded-t-[15px] after:pointer-events-none after:absolute after:inset-0 after:rounded-t-[15px] after:bg-linear-to-t after:from-[rgb(40_24_110/0.4)] after:to-transparent after:to-70%">
+            <NicheBand niche={item.niche?.slug} className="h-24 rounded-t-[15px] rounded-b-none" />
+          </div>
           <h2 id={titleId} className="px-5 pt-4 font-sans text-lg leading-snug font-semibold tracking-[-0.008em] [overflow-wrap:anywhere] text-ink">
             <SharedTitle kind="idea" id={item.id}>
               <Link href={ideaHref(item.id)} className={cardLinkClass}>

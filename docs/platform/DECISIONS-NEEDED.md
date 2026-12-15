@@ -7,6 +7,14 @@ Items marked **G0** must be decided before `G0: APPROVED` in `GATES.md`.
 
 ## Open
 
+### D-74 · Clerk as a sign-in vendor (REQ-AUTH-03) — approved by the owner 2026-12-11; data protection still open
+- Why: the owner asked for Clerk sign-in and sign-up ("write the Clerk migration plan … implement", 2026-12-11). Clerk is a new vendor and a processor of personal data (email, name, sign-in events) outside Kenya. The integration is additive and off unless configured (`docs/platform/tasks/REQ-AUTH-03.md`): Bridge sessions, CSRF, MFA, step-up and tenancy are unchanged; no migration.
+- Decided: build it, behind configuration, development instance only (the owner's request is the approval of the vendor for development).
+- Still open before any real user signs in through Clerk: (1) a data processing agreement with Clerk and the transfer basis under the Data Protection Act 2019 (s. 48–50), plus the privacy notice naming Clerk ([[COPY-REVIEW]], legal text is human copy); (2) the production instance (its own keys, the domain, the allowed origins); (3) whether Clerk's own MFA is required on the instance (Bridge's TOTP rules apply regardless); (4) Phase 8 hardening from the security review: pin clerk-js (`clerkJSVersion`, or bundle it) since it is loaded from Clerk's Frontend API without SRI, and add the Clerk origins to the enforced CSP (THREAT_MODEL §1). Pricing: Clerk's free tier covers development; any paid plan is a spend decision.
+- Default until answered: development keys only; `CLERK_*` unset in staging and production, so the option stays hidden there. The backend now refuses to start with development keys (`sk_test_`, `*.accounts.dev`) when `APP_ENV` is staging or production, because a development instance lets a link choose the Clerk client (security review round 2).
+- Blocks: Clerk in production only.
+- Decision:
+
 ### D-26 · GitHub and Google OAuth test applications (T2.12, REQ-AUTH-02)
 - Why: D-20 moved OAuth to Phase 2. No OAuth variables are in `backend/.env` (checked 2026-09-27). T2.12 is built and tested in CI with respx fakes of the provider endpoints, so nothing in Phase 2 is blocked; only a manual sign-in against the real providers needs the test apps. Creating them needs your GitHub and Google accounts (agents never sign up for services).
 - What I need (test apps only, never production):

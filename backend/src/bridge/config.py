@@ -54,6 +54,9 @@ OPTIONAL_SETTINGS = (
     "s3_endpoint_url",
     "s3_access_key_id",
     "s3_secret_access_key",
+    "clerk_secret_key",
+    "clerk_issuer",
+    "clerk_authorized_parties",
     "audit_reader_database_url",
     "payment_provider",  # PAYMENT_PROVIDER= is the fake in dev and test, none elsewhere
     "public_demo_frozen_at",  # PUBLIC_DEMO_FROZEN_AT= is the API process's start
@@ -140,6 +143,14 @@ class Settings(BaseSettings):
     github_client_secret: SecretStr | None = None
     google_client_id: SecretStr | None = None
     google_client_secret: SecretStr | None = None
+    # Clerk sign-in (REQ-AUTH-03, D-74): Clerk proves who the person is once; the exchange endpoint then issues an
+    # ordinary Bridge session. Enabled only when both the secret key and the issuer (the instance's Frontend API URL)
+    # are set; otherwise the exchange answers 404 and the web app shows no Clerk button (fail closed).
+    clerk_secret_key: SecretStr | None = None
+    clerk_issuer: str | None = None
+    # Web origins a session token's ``azp`` may name (comma-separated); empty means PUBLIC_BASE_URL's origin only.
+    clerk_authorized_parties: str | None = None
+    clerk_api_url: str = "https://api.clerk.com"
     # SMS (REQ-PROV-04: D1 phone codes). The fake in dev, test and CI; Africa's Talking once the vendor account exists
     # (gate G1). bridge.integrations.sms.sms_provider_from_settings refuses the fake in production and the vendor in
     # test.
@@ -394,6 +405,19 @@ class Settings(BaseSettings):
                 # Half a configuration is a mistake, not a choice: refuse to start rather than guess.
                 name = provider.upper()
                 problems.append(f"{name}_CLIENT_ID and {name}_CLIENT_SECRET must be set together (or both left empty)")
+        if _is_set(self.clerk_secret_key) != bool(self.clerk_issuer):
+            problems.append("CLERK_SECRET_KEY and CLERK_ISSUER must be set together (or both left empty)")
+        if self.app_env in ("staging", "production") and _is_clerk_development(
+            self.clerk_secret_key, self.clerk_issuer
+        ):
+            # A development instance takes its browser identity from a URL parameter (__clerk_db_jwt), so a link can
+            # fix it: never outside dev and test (REQ-AUTH-03 security review round 2).
+            problems.append(
+                "CLERK_SECRET_KEY and CLERK_ISSUER must name a Clerk production instance outside dev and test"
+            )
+        for name, url in (("CLERK_ISSUER", self.clerk_issuer), ("CLERK_API_URL", self.clerk_api_url)):
+            if url and not url.startswith("https://"):
+                problems.append(f"{name} must be an https:// URL")
         if self.sms_provider == "africastalking" and (
             not self.africastalking_username or not self.africastalking_api_key
         ):
@@ -476,6 +500,13 @@ def decoded_key(value: SecretStr) -> bytes | None:
 
 def _is_set(value: SecretStr | None) -> bool:
     return value is not None and bool(value.get_secret_value().strip())
+
+
+def _is_clerk_development(secret_key: SecretStr | None, issuer: str | None) -> bool:
+    """A Clerk development instance: an ``sk_test_`` secret key, or an issuer under ``accounts.dev``."""
+    secret = secret_key.get_secret_value().strip() if secret_key else ""
+    host = (urlsplit(issuer.strip()).hostname or "") if issuer else ""
+    return secret.startswith("sk_test_") or host == "accounts.dev" or host.endswith(".accounts.dev")
 
 
 def _is_set_text(value: str | None) -> bool:

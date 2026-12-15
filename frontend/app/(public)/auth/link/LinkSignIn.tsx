@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 
 import { forgetOffline } from "@/components/offline/clear";
 import { Form, SubmitButton } from "@/components/ui/Form";
@@ -16,6 +16,7 @@ import { settle } from "@/lib/api/call";
 import { api } from "@/lib/api/client";
 import type { ErrorKey } from "@/lib/api/errors";
 import { destinationFor, LINK_MINUTES } from "@/lib/auth/routing";
+import { announceSignedIn } from "@/lib/auth/follow-sign-in";
 import { continueAfterSignIn, forgetEmail, rememberEmail } from "@/lib/auth/session";
 import { checkEmail } from "@/lib/auth/validation";
 
@@ -58,7 +59,8 @@ const RETRYABLE = new Set<ErrorKey>(["network", "csrf_failed"]);
  * Magic and verification links land here: `/auth/link#token=...`. The token is spent once (POST
  * /api/auth/magic-link/consume); a used or expired link offers a new one on the spot.
  */
-export function LinkSignIn() {
+/** `art`: the page's photograph (a server-rendered `Still`); without it the drawing stands in. */
+export function LinkSignIn({ art }: { art?: ReactNode } = {}) {
   const t = useTranslations();
   const router = useRouter();
   const started = useRef(false);
@@ -86,6 +88,7 @@ export function LinkSignIn() {
     if (outcome.ok) {
       token.current = null;
       forgetEmail(); // the link has signed the person in; "Send the link again" has no further use
+      announceSignedIn(); // a "Check your email" tab of this browser moves on too (lib/auth/follow-sign-in.ts)
       // Whoever this is, no other person's offline copies stay on this device, whichever way this goes on (P27, D-69).
       await forgetOffline();
       // Signed in, but the account has no password (for example: the link was opened in a different browser from
@@ -178,7 +181,7 @@ export function LinkSignIn() {
     return (
       <>
         <h1 className="text-2xl text-ink lg:text-3xl">{t("link.title")}</h1>
-        <Illustration kind="waiting" className="mt-4 max-w-48 text-ink" />
+        {art ?? <Illustration kind="waiting" className="mt-4 max-w-48 text-ink" />}
         <p role="status" className="mt-3 text-ink-soft">
           {t("link.working")}
         </p>

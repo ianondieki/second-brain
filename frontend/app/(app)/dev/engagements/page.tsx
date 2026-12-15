@@ -38,6 +38,7 @@ export default async function DeveloperEngagementsPage({ searchParams }: PagePro
   const t = await getTranslations("tracker");
   const td = await getTranslations("devEngagements");
   const te = await getTranslations("eyebrow");
+  const tn = await getTranslations("emptyNotes");
   const query = await searchParams;
   const view = pickView(query.view, false);
   const tabs = <EngagementTabs basePath="/dev/engagements" current={view} />;
@@ -110,7 +111,12 @@ export default async function DeveloperEngagementsPage({ searchParams }: PagePro
             <ClockTicker />
           </div>
         ) : (
-          <EmptyState sentence={t("emptyDev")} action={t("emptyDevAction")} href="/dev/ideas" />
+          <EmptyState
+            sentence={t("emptyDev")}
+            action={t("emptyDevAction")}
+            href="/dev/ideas"
+            note={{ title: tn("engagements.title"), paragraphs: [tn("engagements.p1"), tn("engagements.p2"), tn("engagements.p3")], pauseLabel: tn("pause"), playLabel: tn("play") }}
+          />
         )}
       </div>
     </SignedInShell>

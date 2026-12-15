@@ -1,9 +1,12 @@
+import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
 import { savesData } from "@/lib/data-saver-request";
 import { photoWidths } from "@/lib/photos/files";
 import { greetingPhoto, type DayPart } from "@/lib/photos/greeting";
 import type { Photo } from "@/lib/photos/photos";
+
+import { GreetingRipple } from "./GreetingRipple";
 
 /**
  * Below 40 rem (640 px; globals.css `.greeting-photo`) the photograph is a 9 rem strip above the words: the 480 px file.
@@ -24,13 +27,15 @@ export const WIDE_MEDIA = "(min-width: 640px)";
  */
 export async function GreetingBand({ part, children }: { part: DayPart; children: ReactNode }) {
   const photo = (await savesData()) ? null : greetingPhoto(part);
+  const t = await getTranslations("devHome.pulse");
   return (
-    <div className="greeting-band on-night" data-greeting={photo ? photo.slug : "plain"}>
+    <div className="greeting-band on-bloom" data-greeting={photo ? photo.slug : "plain"}>
       {photo ? (
         <div className="greeting-photo" aria-hidden="true">
           <GreetingPicture photo={photo} />
         </div>
       ) : null}
+      <GreetingRipple label={t("pause")} />
       <div className="greeting-body">{children}</div>
     </div>
   );

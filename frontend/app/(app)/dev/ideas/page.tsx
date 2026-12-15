@@ -29,7 +29,7 @@ export default async function MyIdeasPage({ searchParams }: PageProps<"/dev/idea
   const me = await requireMe();
   const home = homeFor(me.side);
   if (home !== "/dev") redirect(home);
-  const [t, te] = await Promise.all([getTranslations("ideas"), getTranslations("eyebrow")]);
+  const [t, te, tn] = await Promise.all([getTranslations("ideas"), getTranslations("eyebrow"), getTranslations("emptyNotes")]);
   const items = await myIdeas();
   const removed = (await searchParams).removed;
 
@@ -64,7 +64,13 @@ export default async function MyIdeasPage({ searchParams }: PageProps<"/dev/idea
             ))}
           </ul>
         ) : (
-          <EmptyState sentence={t("empty")} action={t("newIdea")} href={NEW_PATH} primary />
+          <EmptyState
+            sentence={t("empty")}
+            action={t("newIdea")}
+            href={NEW_PATH}
+            primary
+            note={{ title: tn("ideas.title"), paragraphs: [tn("ideas.p1"), tn("ideas.p2"), tn("ideas.p3")], pauseLabel: tn("pause"), playLabel: tn("play") }}
+          />
         )}
       </div>
     </SignedInShell>

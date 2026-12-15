@@ -49,7 +49,7 @@ export function InvitationList({ initial, calls: given }: { initial: Invitations
         <ul aria-label={t("invitation.receivedLabel")} className="grid grid-cols-1 gap-4 sm:grid-cols-2" data-invitations="received">
           {received.map((item) => (
             <li key={item.id} className="min-w-0">
-              <InvitationCard item={item} raised>
+              <InvitationCard item={item}>
                 <Button busy={busy?.id === item.id && busy.step === "accept"} aria-describedby={`invitation-${item.id}`} onClick={() => void answer(item, "accept")} data-accept="">
                   {busy?.id === item.id && busy.step === "accept" ? t("invitation.accepting") : t("invitation.accept")}
                 </Button>
@@ -80,14 +80,14 @@ export function InvitationList({ initial, calls: given }: { initial: Invitations
 }
 
 /** One invitation: who and which problem, the note as typed (plain text), then its buttons. */
-function InvitationCard({ item, raised = false, children }: { item: Invitation; raised?: boolean; children: ReactNode }) {
+function InvitationCard({ item, children }: { item: Invitation; children: ReactNode }) {
   const t = useStrings("teamUp");
   const name = item.counterpart?.handle ?? t("invitation.someone");
   return (
     <article
       aria-labelledby={`invitation-${item.id}`}
       data-invitation={item.id}
-      className={`flex h-full flex-col rounded-panel border border-line bg-field p-4 sm:p-5 ${raised ? "shadow-card" : ""}`}
+      className="lit flex h-full flex-col rounded-panel border border-line bg-field p-4 shadow-card sm:p-5"
     >
       <h3 id={`invitation-${item.id}`} className="font-semibold text-ink [overflow-wrap:anywhere]">
         {item.direction === "received" ? t("invitation.received", { name }) : t("invitation.sent", { name })}

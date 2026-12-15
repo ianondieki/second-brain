@@ -40,7 +40,7 @@ vi.mock("@/lib/i18n/client-strings", () => ({
 vi.mock("@/components/TopBar", () => ({ TopBar: () => null }));
 // The page's next-intl scope; renderWithIntl provides the messages here.
 vi.mock("@/components/IntlScope", () => ({ IntlScope: ({ children }: { children: React.ReactNode }) => children }));
-vi.mock("@/lib/data-saver-request", () => ({ savesData: async () => true }));
+vi.mock("@/lib/data-saver-request", () => ({ savesData: async () => true, useSavesData: () => true }));
 
 const { SignupForm } = await import("./SignupForm");
 const { default: SignupPage, generateMetadata } = await import("./page");

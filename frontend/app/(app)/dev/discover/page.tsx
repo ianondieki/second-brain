@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { directoryOptions } from "@/app/(app)/dev/companies/directory";
 import { DevNav } from "@/components/DevNav";
 import { SignedInShell } from "@/components/SignedInShell";
+import { FeatureRow } from "@/components/ui/FeatureRow";
 import { PageHero } from "@/components/ui/PageHero";
 import { requireMe } from "@/lib/api/server";
 import { homeFor } from "@/lib/auth/routing";
@@ -34,7 +35,11 @@ export default async function DiscoverPage({ searchParams }: PageProps<"/dev/dis
   const me = await requireMe();
   const home = homeFor(me.side);
   if (home !== "/dev") redirect(home);
-  const [t, te] = await Promise.all([getTranslations("discover"), getTranslations("eyebrow")]);
+  const [t, te, tf] = await Promise.all([
+    getTranslations("discover"),
+    getTranslations("eyebrow"),
+    getTranslations("featureRows.discover"),
+  ]);
   const query = parseDiscover(await searchParams);
   return (
     <SignedInShell homeHref={home} nav={<DevNav current="discover" />} wide>
@@ -51,6 +56,15 @@ export default async function DiscoverPage({ searchParams }: PageProps<"/dev/dis
           }
         />
       </div>
+      <FeatureRow
+        className="mb-6 max-w-4xl"
+        label={tf("label")}
+        items={[
+          { icon: "spark", title: tf("a.title"), text: tf("a.text") },
+          { icon: "compass", title: tf("b.title"), text: tf("b.text") },
+          { icon: "target", title: tf("c.title"), text: tf("c.text") },
+        ]}
+      />
       {/* The filters and the list (P25): streamed in once their reads answer, so the hero (the LCP) flushes first.
           Nothing follows the boundary, so what arrives moves nothing already painted. */}
       <Suspense fallback={null}>

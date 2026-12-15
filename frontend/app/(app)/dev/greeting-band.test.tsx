@@ -10,6 +10,7 @@ import { GreetingBand, PHONE_MEDIA, WIDE_MEDIA } from "./GreetingBand";
 // 40 rem the 800 px file; eager, high priority, decoded with the first paint.
 
 vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
+vi.mock("next-intl/server", () => ({ getTranslations: async () => (key: string) => key }));
 
 afterEach(cleanup);
 

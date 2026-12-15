@@ -32,7 +32,7 @@ export function CardList({ children, className, ...rest }: HTMLAttributes<HTMLOL
 
 /** One card of a Discover list: white with a hairline, the panel radius, its foot pushed to the bottom. */
 export const discoverCardClass =
-  "relative flex h-full min-w-0 flex-col rounded-panel border border-line bg-field p-4 transition-[border-color] duration-(--motion-fast) hover:border-accent-line sm:p-5";
+  "lit relative flex h-full min-w-0 flex-col rounded-panel border border-line bg-field p-4 shadow-card transition-[border-color,box-shadow,transform,--spot-a] duration-(--motion-fast) hover:-translate-y-0.5 hover:border-accent-line hover:shadow-overlay motion-reduce:transform-none sm:p-5";
 
 /** The card's title: the text face at 18 px, the link to the problem's page (or plain words when it has none). */
 export const discoverTitleClass = "text-lg leading-snug font-semibold text-pretty [overflow-wrap:anywhere] text-ink";
@@ -55,5 +55,9 @@ export function CardFoot({ children }: { children: ReactNode }) {
  * A Brief's band (`forOrganisation`) never shows a named organisation's premises under another's name (P26).
  */
 export function CardBand({ niche, county, forOrganisation = false }: { niche?: { slug: string } | null; county?: string | null; forOrganisation?: boolean }) {
-  return <NicheBand niche={niche?.slug} county={county} forOrganisation={forOrganisation} className="-mx-4 -mt-4 mb-4 h-14 rounded-t-[15px] rounded-b-none sm:-mx-5 sm:-mt-5 sm:h-16" />;
+  return (
+    <div className="relative -mx-4 -mt-4 mb-4 rounded-t-[15px] after:pointer-events-none after:absolute after:inset-0 after:rounded-t-[15px] after:bg-linear-to-t after:from-[rgb(40_24_110/0.4)] after:to-transparent after:to-70% sm:-mx-5 sm:-mt-5">
+      <NicheBand niche={niche?.slug} county={county} forOrganisation={forOrganisation} className="h-20 rounded-t-[15px] rounded-b-none sm:h-24" />
+    </div>
+  );
 }

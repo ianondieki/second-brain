@@ -11,7 +11,7 @@ from fastapi import APIRouter, BackgroundTasks, Depends, Request, Response, stat
 from fastapi.responses import JSONResponse, RedirectResponse
 
 from bridge import clock
-from bridge.auth import identities, oauth, service, sessions
+from bridge.auth import clerk, identities, oauth, service, sessions
 from bridge.auth.cookies import (
     clear_oauth_flow,
     clear_session,
@@ -35,6 +35,8 @@ from bridge.auth.mailer import PendingEmail, deliver
 from bridge.auth.models import User
 from bridge.auth.schemas import (
     AcceptedResponse,
+    ClerkExchangeRequest,
+    ClerkExchangeResponse,
     CodeRequest,
     CsrfResponse,
     EmailRequest,
@@ -96,6 +98,12 @@ MESSAGES = {
     "last_sign_in_method": "Set a password or link another account before removing this one.",
     "not_found": "Not found.",
     "unknown_persona": "Choose one of the demo personas.",  # [[COPY-REVIEW]] the public demo (REQ-FND-04)
+    # [[COPY-REVIEW]] Clerk sign-in (REQ-AUTH-03)
+    "clerk_token_invalid": "That sign-in did not go through. Try again.",
+    "clerk_email_unverified": "Confirm your email address with the sign-in service first, then try again.",
+    "clerk_no_account": "There is no account for that email yet. Create one to continue.",
+    "clerk_failed": "That account cannot sign in this way. Use your email and password, or an emailed link.",
+    "clerk_unavailable": "The sign-in service is not answering. Try again, or use your email and password.",
 }
 
 
@@ -516,6 +524,68 @@ async def oauth_callback(
         set_signup_binding(response, settings, outcome.binding)
     _send_later(tasks, request, email, outcome.pending)
     return response
+
+
+# ------------------------------------------------------------------------------------------------ Clerk (REQ-AUTH-03)
+
+
+@router.post("/clerk/exchange", dependencies=[LOCKED])
+async def clerk_exchange(
+    body: ClerkExchangeRequest,
+    request: Request,
+    tasks: BackgroundTasks,
+    response: Response,
+    db: Db,
+    settings: SettingsDep,
+    email: EmailDep,
+) -> ClerkExchangeResponse:
+    """Trade a Clerk session token for an ordinary Bridge session (404 when Clerk is not configured). The token is
+    checked against the issuer's keys, the address read from Clerk's Backend API (only a verified primary address
+    counts), the Clerk session must still be active, and each Clerk session is accepted once. Errors:
+    clerk_token_invalid (401), clerk_email_unverified (422), clerk_no_account (409, login only: go to signup),
+    clerk_failed (403/409), clerk_unavailable (503), too_many_attempts (429, 10 a minute from one IP), and for
+    ``signup`` the email form's terms and consent codes."""
+    config = clerk.configured(settings)
+    if config is None:
+        raise not_found()
+    if body.intent == "signup":
+        try:
+            clerk.check_signup(settings, body.signup)  # before any Clerk call, as an OAuth signup start does
+        except service.AuthError as exc:
+            raise _fail(exc) from exc
+    if not await clerk.allow_request(db, settings, client_ip(request)):
+        await db.commit()
+        raise _fail(service.AuthError("too_many_attempts", 429))
+    await db.commit()  # keep the throttle entry and release the connection before the Clerk calls
+    try:
+        verified = await clerk.verify_token(config, body.token)
+        await clerk.check_session(config, verified)
+        person = await clerk.fetch_user(config, verified.subject)
+        if not await clerk.spend_session(db, settings, verified.session_id):
+            raise clerk.ClerkError("clerk_token_invalid", 401)  # a replay, or another token of a session already used
+        outcome = await clerk.complete(
+            db,
+            settings,
+            person,
+            body.intent,
+            body.signup,
+            ip=client_ip(request),
+            user_agent=request.headers.get("user-agent"),
+        )
+    except clerk.ClerkError as exc:
+        await db.commit()  # keep the spent token
+        raise ApiError(exc.status, exc.code, MESSAGES[exc.code]) from exc
+    except service.AuthError as exc:
+        await db.commit()
+        raise _fail(exc) from exc
+    await db.commit()
+    _send_later(tasks, request, email, outcome.pending)
+    if outcome.session is None:
+        return ClerkExchangeResponse(status="check_email")
+    set_session(response, settings, outcome.session.token)
+    return ClerkExchangeResponse(
+        status="signed_in", user=user_out(outcome.session.user), mfa_required=outcome.mfa_required
+    )
 
 
 @router.delete("/identities/{identity_id}", status_code=status.HTTP_204_NO_CONTENT, dependencies=[LOCKED])

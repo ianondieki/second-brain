@@ -43,7 +43,8 @@ vi.mock("next-intl/server", () => ({
       namespace: namespace as never,
     }),
 }));
-vi.mock("next/headers", () => ({ headers: async () => new Headers(), cookies: async () => ({ get: () => undefined }) }));
+// `headers()` returns a settled promise, as React's `use` (the empty state's photograph, P29) reads it synchronously.
+vi.mock("next/headers", () => ({ headers: () => { const sent = new Headers(); return Object.assign(Promise.resolve(sent), { status: "fulfilled", value: sent }); }, cookies: async () => ({ get: () => undefined }) }));
 // renderWithIntl provides the messages; the server's IntlScope picks them on the server only.
 vi.mock("@/components/IntlScope", () => ({ IntlScope: ({ children }: { children: React.ReactNode }) => children }));
 vi.mock("@/components/offline/clear", () => ({ forgetOffline: () => mocks.forget() }));

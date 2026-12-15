@@ -62,13 +62,13 @@ describe("TopBar", () => {
     expect(bar.className.split(" ")).toContain("justify-between");
   });
 
-  it("reads as the product: no Prototype badge and no lattice band, the wordmark at 30 px (D-65)", async () => {
+  it("reads as the product: no Prototype badge and no lattice band, the wordmark, its mark 39 px (D-65)", async () => {
     await renderTree(<TopBar />);
     const header = screen.getByRole("banner");
     expect(header.querySelector("[data-prototype-badge]")).toBeNull();
     expect(header.querySelector("[data-lattice]")).toBeNull();
     expect(within(header).queryByText("Prototype")).toBeNull();
-    expect(header.querySelector("[data-wordmark] svg")!.getAttribute("width")).toBe("30");
+    expect(header.querySelector("[data-wordmark] svg")!.getAttribute("width")).toBe("39");
     expect(header.className.split(" ")).toEqual(expect.arrayContaining(["border-b", "border-line", "bg-field"]));
   });
 

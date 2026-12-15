@@ -33,6 +33,10 @@ export interface PhotoEntry {
    * fine beside a niche's name, never on another organisation's card or page, where it would read as theirs (P26).
    */
   institution?: boolean;
+  /** For role "scene" (P29): the work shown, which states it suits (components/ui/Still.tsx): a team in the office, a
+   *  plan on a wall or a screen, a site review, a workshop round a table, two parties meeting. People at work, never a
+   *  named organisation's premises. */
+  scene?: "team" | "plan" | "screen" | "site" | "workshop" | "partner" | "campus" | "finance" | "tech" | "service" | null;
 }
 
 /** A photograph with the folder its files are in. */

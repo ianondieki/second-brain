@@ -2732,6 +2732,75 @@
         "title": "ClaimStatus",
         "type": "string"
       },
+      "ClerkExchangeRequest": {
+        "additionalProperties": false,
+        "description": "A Clerk session token for a Bridge session (REQ-AUTH-03). ``login``: an existing account only (a new person is\nsent to signup); ``signup``: sign in, or create an account with ``signup``'s choices (the address comes from\nClerk).",
+        "properties": {
+          "intent": {
+            "default": "login",
+            "enum": [
+              "login",
+              "signup"
+            ],
+            "title": "Intent",
+            "type": "string"
+          },
+          "signup": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OAuthSignup"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "token": {
+            "maxLength": 8192,
+            "minLength": 20,
+            "title": "Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "token"
+        ],
+        "title": "ClerkExchangeRequest",
+        "type": "object"
+      },
+      "ClerkExchangeResponse": {
+        "description": "``signed_in``: the session cookie is set (``mfa_required``: the second factor comes next). ``check_email``:\nthe account's address is not confirmed yet; a link was emailed and no session was started.",
+        "properties": {
+          "mfa_required": {
+            "default": false,
+            "title": "Mfa Required",
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "signed_in",
+              "check_email"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "user": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UserOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "ClerkExchangeResponse",
+        "type": "object"
+      },
       "CodeRequest": {
         "additionalProperties": false,
         "properties": {
@@ -21146,6 +21215,118 @@
         "summary": "Decide Trend Card",
         "tags": [
           "admin"
+        ]
+      }
+    },
+    "/api/auth/clerk/exchange": {
+      "post": {
+        "description": "Trade a Clerk session token for an ordinary Bridge session (404 when Clerk is not configured). The token is\nchecked against the issuer's keys, the address read from Clerk's Backend API (only a verified primary address\ncounts), the Clerk session must still be active, and each Clerk session is accepted once. Errors:\nclerk_token_invalid (401), clerk_email_unverified (422), clerk_no_account (409, login only: go to signup),\nclerk_failed (403/409), clerk_unavailable (503), too_many_attempts (429, 10 a minute from one IP), and for\n``signup`` the email form's terms and consent codes.",
+        "operationId": "clerk_exchange_api_auth_clerk_exchange_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClerkExchangeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClerkExchangeResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "402": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            },
+            "description": "Payment Required"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          }
+        },
+        "summary": "Clerk Exchange",
+        "tags": [
+          "auth"
         ]
       }
     },

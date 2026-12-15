@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useRef, useState, type FormEvent } from "react";
 
+import { ClerkOption } from "@/components/auth/ClerkOption";
+import type { AfterClerk } from "@/components/auth/ClerkPanel";
 import { Form, SubmitButton } from "@/components/ui/Form";
 import { Alert } from "@/components/ui/Alert";
 import { Button, textLinkClass } from "@/components/ui/Button";
@@ -17,7 +19,8 @@ import { settle } from "@/lib/api/call";
 import { api } from "@/lib/api/client";
 import { fieldForError, type ErrorKey } from "@/lib/api/errors";
 import { consentDecisions, signupConsents, type ShownConsents, type SignupConsent } from "@/lib/auth/consents";
-import { rememberEmail } from "@/lib/auth/session";
+import type { paths } from "@/lib/api/schema";
+import { continueAfterSignIn, rememberEmail } from "@/lib/auth/session";
 import {
   ORG_KINDS,
   SIGNUP_FIELDS,
@@ -56,9 +59,12 @@ const SERVER_FIELD: Partial<Record<string, SignupField>> = {
 export function SignupForm({
   initialConsents,
   invitation,
+  clerkKey,
 }: {
   initialConsents: ShownConsents | null;
   invitation?: { token: string; org: string };
+  /** The Clerk publishable key when Clerk sign-up is on (REQ-AUTH-03; never for an invitation). */
+  clerkKey?: string | null;
 }) {
   const t = useTranslations();
   const locale = useLocale();
@@ -170,7 +176,64 @@ export function SignupForm({
     requestAnimationFrame(() => summaryRef.current?.focus());
   }
 
-  return (
+  /**
+   * Before Clerk opens: the account type, organisation details and terms (the address, name and password come from
+   * Clerk). The choices are kept for this tab, so a provider sign-in that leaves the site still has them on return.
+   */
+  function clerkBeforeOpen(): boolean {
+    setServerError(null);
+    const invalid = validateSignup(values);
+    const messages: Partial<Record<SignupField, string>> = {};
+    for (const field of CLERK_FIELDS) {
+      const key = invalid[field];
+      if (key) messages[field] = t(`validation.${key}`);
+    }
+    setErrors(messages);
+    const first = CLERK_FIELDS.find((field) => messages[field]);
+    if (first) {
+      document.getElementById(FOCUS_ID[first])?.focus();
+      return false;
+    }
+    if (!shown) {
+      document.getElementById("consents-retry")?.focus();
+      return false;
+    }
+    const side = values.side as SignupSide;
+    keepClerkChoices({
+      side,
+      org: side === "org" ? { legal_name: values.orgName.trim(), kind: values.orgKind as OrgKind } : null,
+      consents: consentDecisions(shown, ticked),
+      consents_version: shown.version,
+      locale: locale === "sw" ? "sw" : "en",
+      accept_terms: values.terms,
+    });
+    return true;
+  }
+
+  /** Clerk proved who the person is: create (or sign in to) the account with the kept choices. */
+  async function clerkSignedIn(token: string | null): Promise<AfterClerk> {
+    const choices = keptClerkChoices();
+    if (!token) return { ok: false, run: () => showSummary("clerk_token_invalid") };
+    if (!choices) return { ok: false, run: () => showSummary("terms_not_accepted") };
+    const outcome = await settle(
+      api.POST("/api/auth/clerk/exchange", { body: { token, intent: "signup", signup: choices } }),
+    );
+    if (!outcome.ok) {
+      const key = outcome.key;
+      return { ok: false, run: () => showSummary(key) };
+    }
+    keepClerkChoices(null);
+    if (outcome.data.status === "check_email") return { ok: true, run: () => router.push("/signup/check-email") };
+    const mfaRequired = outcome.data.mfa_required;
+    return { ok: true, run: () => continueAfterSignIn(router, mfaRequired) };
+  }
+
+  function showSummary(key: ErrorKey) {
+    setServerError(key);
+    requestAnimationFrame(() => summaryRef.current?.focus());
+  }
+
+  const form = (
     <Form onSubmit={submit} className="mt-8 flex flex-col gap-6">
       {serverError ? <Alert ref={summaryRef}>{t(`errors.${serverError}`)}</Alert> : null}
       {invitationGone ? <Alert ref={summaryRef}>{t("signup.invitationGone")}</Alert> : null}
@@ -328,4 +391,49 @@ export function SignupForm({
       </div>
     </Form>
   );
+
+  if (!clerkKey || invitation) return form;
+  return (
+    <ClerkOption
+      publishableKey={clerkKey}
+      mode="signup"
+      beforeOpen={clerkBeforeOpen}
+      onSignedIn={clerkSignedIn}
+      labels={{
+        or: t("signup.clerkOr"),
+        open: t("signup.clerkOpen"),
+        hint: t("signup.clerkHint"),
+        working: t("signup.clerkWorking"),
+        back: t("signup.clerkBack"),
+      }}
+    >
+      {form}
+    </ClerkOption>
+  );
+}
+
+/** The fields Clerk sign-up still needs from this form (Clerk supplies the address, name and password). */
+const CLERK_FIELDS: readonly SignupField[] = ["side", "orgName", "orgKind", "terms"];
+const CLERK_CHOICES_KEY = "bridge.clerk.signup";
+
+type ClerkSignupChoices = NonNullable<
+  paths["/api/auth/clerk/exchange"]["post"]["requestBody"]["content"]["application/json"]["signup"]
+>;
+
+function keepClerkChoices(choices: ClerkSignupChoices | null): void {
+  try {
+    if (choices) window.sessionStorage.setItem(CLERK_CHOICES_KEY, JSON.stringify(choices));
+    else window.sessionStorage.removeItem(CLERK_CHOICES_KEY);
+  } catch {
+    // No storage (private mode): the in-page path still works; a provider round trip asks for the terms again.
+  }
+}
+
+function keptClerkChoices(): ClerkSignupChoices | null {
+  try {
+    const raw = window.sessionStorage.getItem(CLERK_CHOICES_KEY);
+    return raw ? (JSON.parse(raw) as ClerkSignupChoices) : null;
+  } catch {
+    return null;
+  }
 }

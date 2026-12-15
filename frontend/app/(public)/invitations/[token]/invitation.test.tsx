@@ -54,7 +54,7 @@ vi.mock("@/lib/i18n/client-strings", () => ({
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: mocks.push, replace: vi.fn(), refresh: vi.fn() }) }));
 vi.mock("@/lib/public-demo", () => ({ publicDemoOn: () => mocks.demo }));
 vi.mock("@/components/TopBar", () => ({ TopBar: () => null }));
-vi.mock("@/lib/data-saver-request", () => ({ savesData: async () => true }));
+vi.mock("@/lib/data-saver-request", () => ({ savesData: async () => true, useSavesData: () => true }));
 
 const { isInvitationToken, readInvitation } = await import("./invitation");
 const { default: InvitationPage, generateMetadata } = await import("./page");

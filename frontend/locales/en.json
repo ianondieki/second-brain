@@ -43,7 +43,11 @@
     "reviewP28tr": "[[COPY-REVIEW]] P28 track D (REQ-AUD-01): transparency.* (the public /transparency page: what the daily signed fingerprints over the audit history are, in plain words; how to check a certificate, with a link to /verify; the latest fingerprint, earlier days, the signing keys with their status; the empty state before the first full day and the two \"did not load\" states), landing.footer.transparency (the footer's link) and verify.transparency (one quiet line under the /verify panel). No claim that anything cannot be altered: the wording is that a change makes the fingerprints disagree. Review round 1: the lead limits the claim to events recorded before a fingerprint was taken; howTo says /verify checks a certificate's own fingerprint, signature and timestamp, separate from the daily fingerprints; keysLead states the signed text exactly; signatureFor names each earlier day's signature control; verify.transparency reworded. transparency.emptyPublicDemo (the public demo's empty state, P28) [[COPY-REVIEW]]",
     "reviewP28pd": "[[COPY-REVIEW]] P28-PD (REQ-FND-04; D-71): publicDemo.* (the public demo: the banner on every page, its label and its dismiss button; /login's persona picker, its title, lead, role names, the button \"Continue as {name}\" whose \"as {name}\" part is read by screen readers only, its two error lines, the line and \"Try again\" when no persona could be read (no email form: password sign-in is switched off in the demo); the line under each name is publicDemo.about.* (one per role), what the persona does, built on the web in every language ({org} is the organisation's name from the API's detail, without the seed's \"(fixture)\"; the seed's \"(demo)\" is dropped from a name); the calm lines where a switched-off control would be (publicDemo.locked, attachLocked under the message composer, signupLocked with its action on /signup); the landing's \"Try the demo\"; \"Switch persona\" for the user menu's sign-out while the mode is on), errors.public_demo_locked (the API's 403 for any switched-off route), errors.public_demo_limit and ideaEditor.problem.demoLimit (the public demo's daily cap on published versions, 429 public_demo_limit; the backend's own wording); review fixes: publicDemo.changeLocked under a setting whose state still holds (Settings › Security: the persona's two-step sign-in is on, changing it is off) and publicDemo.decideLocked in the staff console's decision regions, so the line never reads as the feature's state; publicDemo.locked stays where the whole feature is unavailable; one noun for the action: /signup's action is \"Choose a persona\" and /login's lead, list label and unavailable line say \"persona\" (\"Switch persona\" in the menu and palette); publicDemo.banner's \"03:00 EAT\" is hard-coded (no fetch): it and RESET_HOUR_EAT in infra/demo/space/run.py change together, in en and sw (docs/runbooks/public-demo.md, the nightly reset)",
     "reviewP28c": "[[COPY-REVIEW]] P28-C/D2 (REQ-TEN-02, REQ-ENG-17): orgTeam.* (Organisation › Team: the members with their role chips, at most two, the rest named after them as orgTeam.alsoRoles; the organisation's verification level; open invitations; the default reviewer per niche; the escalation contact), teamAdmin.* (the Team page's forms: invite with roles and their one-line hints, resend, revoke, change roles, remove with its in-place question, the niche defaults and escalation selects, and the API's refusals in words), shell.team (the account menu's link to the Team page on organisation screens, and the command palette's), portal.eyebrow.team, invitation.* (the /invitations/{token} page: the organisation's invitation, sign in or create an account, the dead and too-many-tries pages), invitationAccept.* (its Accept button and refusals; the email mismatch names nothing about the invited address), engagements.exportCsv, engagements.csvOff, engagements.csvOffUnknown (the Engagements list's CSV download, or the plan that has it), orgTeam.inviteDemoLocked, orgHome.teamMember, invitationAccept.switchAccount, invitationAccept.signingOut",
-    "reviewP28a": "[[COPY-REVIEW]] P28 tracks A and B (REQ-ENG-06, REQ-NOT-05): procurement.* (a public entity's procurement route: the five route names and the one plain sentence under each, no statute cited; the tracker's block title and its labels; the sheet's lead, legend, justification label, hints and counter, the contact-by label and hint, Confirm, its two inline errors), trackerActions.command.choose_route, trackerActions.refusal.justificationRequired and invalidJustification (the API's 422s), trackerActions.approve.leadPublic (a public entity's approve form, which no longer asks for the contact-by date), tracker.event.choose_route and tracker.history.route (History), tracker.turn.admins and tracker.waitingAdmin (a signatory's or reviewer's whose-turn line in 3b), tracker.escalated (the organisation's quiet line after an escalation), tracker.subStages and tracker.subStage (the current group's own stages under the stepper, for screen readers), tracker.stage.* (each stage's name, the API's STAGE_LABELS: in the sub-stage list and in the 'Now: {stage}' line under the current step) The stage's name is \"Procurement route\" (en) everywhere, the backend's STAGE_LABELS too: the spec's \"Procurement route determined\" read as already decided while the route is still to be chosen [[COPY-REVIEW]]. tracker.event.approveToRoute: History's name for a public entity's approval, which leads to the procurement route (3b), not yet to stage 3 (\"Approved to proceed\" read as stage 3 reached)."
+    "reviewP28a": "[[COPY-REVIEW]] P28 tracks A and B (REQ-ENG-06, REQ-NOT-05): procurement.* (a public entity's procurement route: the five route names and the one plain sentence under each, no statute cited; the tracker's block title and its labels; the sheet's lead, legend, justification label, hints and counter, the contact-by label and hint, Confirm, its two inline errors), trackerActions.command.choose_route, trackerActions.refusal.justificationRequired and invalidJustification (the API's 422s), trackerActions.approve.leadPublic (a public entity's approve form, which no longer asks for the contact-by date), tracker.event.choose_route and tracker.history.route (History), tracker.turn.admins and tracker.waitingAdmin (a signatory's or reviewer's whose-turn line in 3b), tracker.escalated (the organisation's quiet line after an escalation), tracker.subStages and tracker.subStage (the current group's own stages under the stepper, for screen readers), tracker.stage.* (each stage's name, the API's STAGE_LABELS: in the sub-stage list and in the 'Now: {stage}' line under the current step) The stage's name is \"Procurement route\" (en) everywhere, the backend's STAGE_LABELS too: the spec's \"Procurement route determined\" read as already decided while the route is still to be chosen [[COPY-REVIEW]]. tracker.event.approveToRoute: History's name for a public entity's approval, which leads to the procurement route (3b), not yet to stage 3 (\"Approved to proceed\" read as stage 3 reached).",
+    "reviewPulse": "[[COPY-REVIEW]] Your pulse (REQ-UX-01): devHome.pulse.* (the home card with the Nairobi clock and the chart that turns through bars, line, area and a ring: title, clock caption, the four form names, the chart caption, the example label shown while the person has no action yet, the pause label, the hidden table's words), in en and sw",
+    "reviewEmptyNotes": "[[COPY-REVIEW]] Empty-state notes (P29): emptyNotes.* (the explainer card beside the photograph on four empty screens: Engagements, My ideas, Home's engagements, Recommended niches; a title and three short paragraphs each), in en and sw. A plain description of how the screens work, with no claim about protection, pricing or legal effect",
+    "reviewFeatureRows": "[[COPY-REVIEW]] Feature rows (P29): featureRows.* (three short points under the Companies and Discover headings: a title and a sentence each), in en and sw. Plain descriptions of what the screens show; no claim about protection, pricing or legal effect",
+    "reviewAUTH03": "[[COPY-REVIEW]] REQ-AUTH-03 (D-74): login.clerkOr/clerkOpen/clerkHint/clerkWorking/clerkBack and signup.clerkOr/clerkOpen/clerkHint/clerkWorking/clerkBack (the optional Clerk sign-in under the email form; \"Back\" returns to the page's own form, which is hidden while Clerk is open), errors.clerk_token_invalid, clerk_email_unverified, clerk_no_account, clerk_failed, clerk_unavailable (POST /api/auth/clerk/exchange), in en and sw"
   },
   "app": {
     "name": "Wazo",
@@ -354,7 +358,12 @@
     "haveAccount": "Already have an account? <login>Log in</login>",
     "invitationLead": "You are creating an account to join {org}. Use the email address the invitation was sent to.",
     "invitationGone": "This invitation link no longer works. Ask the person who invited you for a new one.",
-    "plainSignup": "Create an account without it"
+    "plainSignup": "Create an account without it",
+    "clerkOr": "Or",
+    "clerkOpen": "Sign up another way",
+    "clerkHint": "Choose your account type and accept the terms above, then create your sign-in with an emailed code or a connected account.",
+    "clerkWorking": "Creating your account…",
+    "clerkBack": "Back to the sign-up form"
   },
   "orgKind": {
     "company": "Company",
@@ -389,7 +398,8 @@
     "resend": "Send the link again",
     "resending": "Sending…",
     "resent": "Request received. If another link can be sent, it arrives within a few minutes. Check your spam folder too.",
-    "backToLogin": "Back to log in"
+    "backToLogin": "Back to log in",
+    "sameBrowser": "Open the link in this same browser so this page can continue by itself."
   },
   "login": {
     "title": "Log in",
@@ -398,7 +408,12 @@
     "submitting": "Logging in…",
     "magicLink": "Email me a sign-in link",
     "magicLinkSending": "Sending link…",
-    "noAccount": "New here? <signup>Create an account</signup>"
+    "noAccount": "New here? <signup>Create an account</signup>",
+    "clerkOr": "Or",
+    "clerkOpen": "Continue another way",
+    "clerkHint": "Sign in with an emailed code or a connected account. You will land in the same account as your email address.",
+    "clerkWorking": "Signing you in…",
+    "clerkBack": "Back to email and password"
   },
   "link": {
     "title": "Signing you in",
@@ -627,7 +642,12 @@
     "generic": "Something went wrong. Try again in a moment.",
     "network": "We could not reach the server. Check your connection, then try again.",
     "public_demo_locked": "This is switched off in the public demo.",
-    "public_demo_limit": "The public demo publishes up to 20 versions a day for each account. Try again tomorrow."
+    "public_demo_limit": "The public demo publishes up to 20 versions a day for each account. Try again tomorrow.",
+    "clerk_token_invalid": "That sign-in did not go through. Try again.",
+    "clerk_email_unverified": "Confirm your email address with the sign-in service first, then try again.",
+    "clerk_no_account": "There is no account for that email yet. Create one to continue.",
+    "clerk_failed": "That account cannot sign in this way. Use your email and password, or an emailed link.",
+    "clerk_unavailable": "The sign-in service is not answering. Try again, or use your email and password."
   },
   "errorPage": {
     "title": "This page did not load",
@@ -1029,6 +1049,7 @@
     "title": "Companies",
     "lead": "Find the organisations working in your niche, and see how far each one is verified before you pitch an idea.",
     "searchLabel": "Search by name",
+    "viewProfile": "View profile",
     "filters": "Filters",
     "filtersChosen": "Filters ({count} chosen)",
     "nicheLabel": "Niche",
@@ -2185,6 +2206,19 @@
   },
   "devHome": {
     "lead": "What needs you now, then everything else.",
+    "pulse": {
+      "title": "Your pulse",
+      "clock": "Nairobi time",
+      "chartLabel": "Chart view",
+      "form": { "bars": "Bars", "line": "Line", "area": "Area", "donut": "Ring" },
+      "perWeek": "Your actions per week, last 8 weeks",
+      "byKind": "Your actions by kind",
+      "example": "Example figures. Yours appear as you work.",
+      "pause": "Pause the motion",
+      "tableCaption": "Your actions per week",
+      "weekHeader": "Week starting",
+      "actionsHeader": "Actions"
+    },
     "newProposal": "New proposal",
     "needsYou": "Needs you",
     "others": "Your other engagements",
@@ -4828,6 +4862,48 @@
         "route": "Choose a procurement route.",
         "justificationLong": "Keep the justification to 1,000 characters or fewer."
       }
+    }
+  },
+  "featureRows": {
+    "companies": {
+      "label": "How the directory helps",
+      "a": { "title": "See how far each is verified", "text": "Every card says whether an organisation is only listed, checked or fully verified." },
+      "b": { "title": "Know how fast they reply", "text": "Where an organisation has a record, its usual reply time shows on its card." },
+      "c": { "title": "Open the page, then pitch", "text": "A company's page shows its niches and county, so you pitch an idea that fits." }
+    },
+    "discover": {
+      "label": "How Discover helps",
+      "a": { "title": "Follow what is rising", "text": "Problems are ranked by how fast people are raising them this week." },
+      "b": { "title": "Check the sources", "text": "Each problem lists where it was reported, so you can read it for yourself." },
+      "c": { "title": "Start from a problem", "text": "One click turns a problem into the first draft of your proposal." }
+    }
+  },
+  "emptyNotes": {
+    "pause": "Pause scrolling",
+    "play": "Resume scrolling",
+    "engagements": {
+      "title": "What an engagement is",
+      "p1": "An engagement starts when a company replies to an idea you pitched. From then on, you and the company follow the same five stages.",
+      "p2": "Each stage has a deadline and a reminder, so nobody has to chase. When it is your turn, it shows on your home page first.",
+      "p3": "Open an engagement to see its stage, its deadline and the messages between you and the company."
+    },
+    "ideas": {
+      "title": "How an idea works",
+      "p1": "Write an idea in two parts: a short public teaser first, then the confidential details.",
+      "p2": "Save it as a draft while you work on it. You can come back and finish it later.",
+      "p3": "When it is ready, pitch it to a company from the idea's page. A company's reply starts an engagement."
+    },
+    "homeEngagements": {
+      "title": "Where engagements show up",
+      "p1": "Once you pitch an idea and a company replies, the conversation appears here with its stage and its deadline.",
+      "p2": "The one that needs you next is listed first.",
+      "p3": "No engagements yet? Start with an idea: write it up, then pitch it from its page."
+    },
+    "niches": {
+      "title": "Why niches matter",
+      "p1": "Niches tell Wazo what kind of problems you like to solve, such as agriculture, health or financial services.",
+      "p2": "Pick 3 to 5 niches. Problems that match them are recommended to you here.",
+      "p3": "Until you pick, this list stays empty, so it is the quickest way to get useful suggestions."
     }
   }
 }

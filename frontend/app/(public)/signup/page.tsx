@@ -8,6 +8,7 @@ import { IntlScope } from "@/components/IntlScope";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { getSignedIn, getSignupConsents } from "@/lib/api/server";
+import { clerkPublishableKey } from "@/lib/auth/clerk";
 import { homeOf } from "@/lib/auth/routing";
 import { clientStrings } from "@/lib/i18n/client-strings";
 import { publicDemoOn } from "@/lib/public-demo";
@@ -75,6 +76,7 @@ export default async function SignupPage({ searchParams }: PageProps<"/signup">)
           <SignupForm
             initialConsents={consents}
             invitation={invited?.kind === "ok" && token ? { token, org: invited.preview.org_name } : undefined}
+            clerkKey={token ? null : clerkPublishableKey()}
           />
         </ClientStrings>
       </IntlScope>

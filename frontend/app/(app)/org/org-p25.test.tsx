@@ -24,7 +24,8 @@ vi.mock("next-intl/server", () => ({
     createTranslator({ locale: "en", messages: en, namespace: namespace as never }),
   getLocale: async () => "en",
 }));
-vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => undefined }), headers: async () => new Headers() }));
+// `headers()` returns a settled promise, as React's `use` (an empty state's photograph, P29) reads it synchronously.
+vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => undefined }), headers: () => { const sent = new Headers(); return Object.assign(Promise.resolve(sent), { status: "fulfilled", value: sent }); } }));
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }),
   redirect: () => {
@@ -89,7 +90,7 @@ describe("the organisation Home (P25)", () => {
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Good morning, Rita Njeri");
     expect(container.querySelector("[data-eyebrow]")?.textContent).toBe("Organisation / Home");
     const band = container.querySelector<HTMLElement>("[data-greeting]")!;
-    expect(band.dataset.greeting).toBe("nairobi-morning");
+    expect(band.dataset.greeting).toBe("nairobi-skyline"); // the morning has no photograph of its own (nairobi-morning is not a greeting)
     // Decorative: the photograph says nothing to assistive technology, and is fetched at once (the first screen's).
     const img = band.querySelector("img")!;
     expect(img.getAttribute("alt")).toBe("");

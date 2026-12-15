@@ -117,6 +117,9 @@ services:
       API_ORIGIN: http://api:8000
       # Which session cookie name the web server reads; must equal the API's COOKIE_SECURE (backend/.env).
       COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      # Clerk sign-in (REQ-AUTH-03): read by the web server at run time (not baked in); empty hides the option.
+      # The matching CLERK_SECRET_KEY and CLERK_ISSUER go in backend/.env.
+      CLERK_PUBLISHABLE_KEY: ${CLERK_PUBLISHABLE_KEY:-}
     depends_on:
       api:
         condition: service_healthy

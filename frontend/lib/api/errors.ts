@@ -35,6 +35,12 @@ export const KNOWN_ERROR_CODES = [
   "public_demo_locked",
   // The public demo's daily cap on published versions per account (429): its own sentence, not "too many attempts".
   "public_demo_limit",
+  // Clerk sign-in (REQ-AUTH-03): POST /api/auth/clerk/exchange.
+  "clerk_token_invalid",
+  "clerk_email_unverified",
+  "clerk_no_account",
+  "clerk_failed",
+  "clerk_unavailable",
 ] as const;
 
 export type KnownErrorCode = (typeof KNOWN_ERROR_CODES)[number];

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 
@@ -10,16 +11,24 @@ import { Button, textLinkClass } from "@/components/ui/Button";
 import { settle } from "@/lib/api/call";
 import { api } from "@/lib/api/client";
 import type { ErrorKey } from "@/lib/api/errors";
+import { useFollowSignIn } from "@/lib/auth/follow-sign-in";
 import { LINK_MINUTES } from "@/lib/auth/routing";
-import { useRememberedEmail } from "@/lib/auth/session";
+import { continueAfterSignIn, useRememberedEmail } from "@/lib/auth/session";
 
 export type CheckEmailKind = "signup" | "login";
 
 /** One sentence and one action: send the same kind of link again to the address we just used. */
-export function CheckEmail({ kind }: { kind: CheckEmailKind }) {
+/**
+ * `art` is the page's photograph (a server-rendered `Still`: this module is a client component and cannot read the
+ * request's data-saver wish); without it the drawing stands in.
+ */
+export function CheckEmail({ kind, art }: { kind: CheckEmailKind; art?: ReactNode }) {
   const t = useTranslations("checkEmail");
   const tErrors = useTranslations("errors");
+  const router = useRouter();
   const email = useRememberedEmail();
+  // The link may open in another tab of this browser: this tab then moves on to the signed-in home by itself.
+  useFollowSignIn(() => void continueAfterSignIn(router, false));
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState<ErrorKey | null>(null);
 
@@ -45,12 +54,11 @@ export function CheckEmail({ kind }: { kind: CheckEmailKind }) {
 
   return (
     <>
-      <Illustration kind="waiting" className="mt-4 max-w-48 text-ink" />
+      {art ?? <Illustration kind="waiting" className="mt-4 max-w-48 text-ink" />}
       <p className="mt-2 max-w-[62ch] text-ink-soft">
-        {email
-          ? t.rich(kind, { email, minutes: LINK_MINUTES, b: bold })
-          : t("noEmail", { minutes: LINK_MINUTES })}
+        {email ? t.rich(kind, { email, minutes: LINK_MINUTES, b: bold }) : t("noEmail", { minutes: LINK_MINUTES })}
       </p>
+      <p className="mt-4 max-w-[62ch] text-sm text-ink-soft">{t("sameBrowser")}</p>
       <div className="mt-8 flex flex-col items-start gap-4">
         {state === "sent" ? <Alert tone="ok">{t("resent")}</Alert> : null}
         {error ? <Alert>{tErrors(error)}</Alert> : null}

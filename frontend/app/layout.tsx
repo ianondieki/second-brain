@@ -5,6 +5,7 @@ import { ClientStrings } from "@/components/ClientStrings";
 import { DEMO_BANNER_NOSCRIPT_CSS, DEMO_BANNER_SCRIPT, PublicDemoBanner } from "@/components/PublicDemoBanner";
 import { SkipLink } from "@/components/TopBarBase";
 import { RouteFocus } from "@/components/RouteFocus";
+import { LightPointer } from "@/components/ui/LightPointer";
 import { CELEBRATION_INIT_SCRIPT } from "@/components/tracker/celebration-store";
 import { CLOCK_BOOT_SCRIPT } from "@/components/ui/ClockTicker";
 import { TOUR_INIT_SCRIPT } from "@/components/tour/tour-store";
@@ -92,7 +93,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         {demo ? <script dangerouslySetInnerHTML={{ __html: DEMO_BANNER_SCRIPT }} /> : null}
         {demo ? <noscript dangerouslySetInnerHTML={{ __html: `<style>${DEMO_BANNER_NOSCRIPT_CSS}</style>` }} /> : null}
       </head>
-      <body className="flex min-h-full flex-col bg-paper text-ink">
+      {/* The canvas carries a fine grain (globals.css --grain), so the paper reads as paper. */}
+      <body className="flex min-h-full flex-col bg-paper bg-(image:--grain) text-ink">
         {/* First on every page while the public demo is on: a notice, in the flow (it never covers content), after the
             page's one skip link (the top bar leaves its own out then), so the keyboard's first stop stays "Skip to
             content". */}
@@ -102,6 +104,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <ClientStrings strings={await shellStrings(demo)}>{children}</ClientStrings>
         {/* After an in-app navigation, focus moves to the new page's title (P16-C1). */}
         <RouteFocus />
+        {/* The spotlight that follows a mouse across a card (globals.css .lit). */}
+        <LightPointer />
       </body>
     </html>
   );

@@ -129,8 +129,19 @@
   --scrim: color-mix(in oklab, var(--night) 55%, transparent); /* the one dialog backdrop */
   /* Elevation: cards sit flat on the canvas with a hairline; a raised card and the overlays carry a night-tinted
      shadow with an offset and a soft blur. */
-  --shadow-card: 0 1px 2px rgb(30 22 64 / 0.06), 0 12px 32px -16px rgb(30 22 64 / 0.2);
-  --shadow-overlay: 0 24px 48px -20px rgb(30 22 64 / 0.34), 0 4px 10px -4px rgb(30 22 64 / 0.12);
+  /* Light and depth (P29): one light, high and a little to the left, so every shadow falls down and slightly right.
+     Each shadow is five layers, each fainter than the one before, tinted with the violet of the ink and not grey; a
+     1 px line of light on the top edge is the lit rim. The dark and night sets below swap the tint and lift the rim. */
+  --shadow-card:
+    inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 1px rgb(52 36 120 / 0.05), 1px 2px 3px rgb(52 36 120 / 0.05),
+    2px 5px 8px -2px rgb(52 36 120 / 0.06), 4px 14px 24px -10px rgb(30 22 64 / 0.16);
+  --shadow-overlay:
+    inset 0 1px 0 rgb(255 255 255 / 0.9), 0 2px 3px rgb(52 36 120 / 0.06), 2px 6px 10px -2px rgb(52 36 120 / 0.08),
+    4px 14px 24px -6px rgb(52 36 120 / 0.12), 8px 30px 56px -18px rgb(30 22 64 / 0.34);
+  --face-light: rgb(255 255 255 / 0.55); /* the top-lit wash on a card's face (.lit) */
+  /* Grain: 160 px of fractal noise in the ink's violet, about 5 % strong, tiled; for the canvas and the large surfaces. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .09 0 0 0 0 .25 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-night: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .93 0 0 0 0 .9 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); /* the same grain in light, for a night surface */
   --focus-ring: 2px solid var(--accent);
   --focus-offset: 2px;
   color-scheme: light;
@@ -177,8 +188,14 @@ html[data-theme="dark"] {
   --on-night: #eeeaf8;
   --night-soft: #b9b0d9;
   --night-line: #3a2f66;
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.5), 0 12px 32px -16px rgb(0 0 0 / 0.7);
-  --shadow-overlay: 0 24px 48px -20px rgb(0 0 0 / 0.8), 0 4px 10px -4px rgb(0 0 0 / 0.5);
+  --shadow-card:
+    inset 0 1px 0 rgb(255 255 255 / 0.06), 0 1px 1px rgb(6 3 18 / 0.4), 1px 3px 4px rgb(6 3 18 / 0.3),
+    2px 8px 12px -4px rgb(6 3 18 / 0.4), 4px 18px 30px -12px rgb(6 3 18 / 0.7);
+  --shadow-overlay:
+    inset 0 1px 0 rgb(255 255 255 / 0.08), 0 2px 3px rgb(6 3 18 / 0.5), 2px 8px 14px -2px rgb(6 3 18 / 0.5),
+    4px 18px 30px -6px rgb(6 3 18 / 0.6), 8px 36px 64px -18px rgb(6 3 18 / 0.8);
+  --face-light: rgb(255 255 255 / 0.035);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .93 0 0 0 0 .9 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --scrim: color-mix(in oklab, #000 62%, transparent); /* from black: the backdrop dims the dark page */
   color-scheme: dark;
 }
@@ -210,8 +227,14 @@ html[data-theme="dark"] {
     --on-night: #eeeaf8;
     --night-soft: #b9b0d9;
     --night-line: #3a2f66;
-    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.5), 0 12px 32px -16px rgb(0 0 0 / 0.7);
-    --shadow-overlay: 0 24px 48px -20px rgb(0 0 0 / 0.8), 0 4px 10px -4px rgb(0 0 0 / 0.5);
+    --shadow-card:
+      inset 0 1px 0 rgb(255 255 255 / 0.06), 0 1px 1px rgb(6 3 18 / 0.4), 1px 3px 4px rgb(6 3 18 / 0.3),
+      2px 8px 12px -4px rgb(6 3 18 / 0.4), 4px 18px 30px -12px rgb(6 3 18 / 0.7);
+    --shadow-overlay:
+      inset 0 1px 0 rgb(255 255 255 / 0.08), 0 2px 3px rgb(6 3 18 / 0.5), 2px 8px 14px -2px rgb(6 3 18 / 0.5),
+      4px 18px 30px -6px rgb(6 3 18 / 0.6), 8px 36px 64px -18px rgb(6 3 18 / 0.8);
+    --face-light: rgb(255 255 255 / 0.035);
+      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .93 0 0 0 0 .9 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     --scrim: color-mix(in oklab, #000 62%, transparent);
     color-scheme: dark;
   }
@@ -445,6 +468,12 @@ html[data-theme="dark"] {
   --ok-line: color-mix(in oklab, var(--ok) 45%, var(--paper));
   --accent-line: color-mix(in oklab, var(--accent) 35%, var(--paper));
   --warm-line: color-mix(in oklab, var(--warm) 40%, var(--paper));
+  /* A night surface is lit from within: a violet rim on the top edge, a faint glow, deeper shadows below. */
+  --shadow-card:
+    inset 0 1px 0 rgb(183 166 255 / 0.22), 0 0 0 1px rgb(10 6 30 / 0.4), 0 1px 1px rgb(10 6 30 / 0.4),
+    2px 6px 10px -2px rgb(10 6 30 / 0.45), 4px 18px 32px -10px rgb(10 6 30 / 0.7), 0 0 44px -14px rgb(123 96 255 / 0.3);
+  --face-light: rgb(183 166 255 / 0.07);
+  --grain: var(--grain-night);
   color: var(--ink);
 }
 
@@ -1790,10 +1819,149 @@ time,
 }
 
 @layer components {
-/* Home's greeting (app/(app)/dev/GreetingBand.tsx; P25): Nairobi at this time of day in a wide rounded band. On phones
-   the photograph is a strip above the words, which sit on the night colour itself; from 640 px the words sit over the
-   photograph on a night gradient that stays at 94 % under the whole text block (every line ≥ 4.5:1 against the
-   lightest pixel under it, measured on each greeting photograph), fading only beyond it. */
+/* Light and depth (P29): the surfaces that carry a card's face. */
+@property --spot-a {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+/* A lit face: a wash of light across the top edge (--face-light) and, on a mouse, a soft spotlight that follows the
+   pointer inside the card (the two custom properties --mx and --my are set by components/ui/LightPointer.tsx; a touch
+   screen or a keyboard never sets them, so the spotlight stays off). It sits in the card's background, under its text.
+   Every surface that wears the card shadow (the utility .shadow-card) is lit the same way, so no card is missed. */
+.lit,
+.shadow-card {
+  --spot-a: 0;
+  --mx: 50%;
+  --my: 0%;
+  background-image:
+    radial-gradient(
+      20rem circle at var(--mx) var(--my),
+      color-mix(in oklab, var(--accent) calc(var(--spot-a) * 11%), transparent),
+      transparent 70%
+    ),
+    linear-gradient(180deg, var(--face-light), transparent 40%);
+  transition: --spot-a var(--motion-fast) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .lit:hover,
+  .shadow-card:hover {
+    --spot-a: 1;
+  }
+}
+@media screen and (prefers-reduced-motion: reduce) {
+  .lit,
+  .shadow-card {
+    transition: none;
+  }
+  .lit:hover,
+  .shadow-card:hover {
+    --spot-a: 0;
+  }
+}
+/* A large surface with grain on it (the illustration tile, a wash). */
+.grain {
+  background-image: var(--grain);
+}
+/* The note beside a photograph (components/ui/NoteCard.tsx): its words roll upward by themselves, at a reading pace.
+   The track holds the words twice and moves up by half its height, so the loop has no seam; each copy ends in a gap.
+   It stops under a resting pointer, under the keyboard's focus and when the person stops it (data-paused). Under
+   reduced motion nothing rolls: one copy, scrolled by hand, and no stop button. A fade over the last 1.5 rem and the
+   first 0.5 rem lets the words enter and leave softly. */
+.note-body {
+  mask-image: linear-gradient(180deg, transparent, #000 0.5rem, #000 calc(100% - 1.5rem), transparent);
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--ink-soft) 45%, transparent) transparent;
+}
+.note-copy {
+  padding-bottom: 1.5rem;
+}
+.note-copy p:last-child {
+  margin-bottom: 0;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .note-track {
+    animation: note-roll var(--note-seconds, 24s) linear infinite;
+  }
+  .note-card:hover .note-track,
+  .note-card:focus-within .note-track,
+  .note-card[data-paused] .note-track {
+    animation-play-state: paused;
+  }
+}
+@media screen and (prefers-reduced-motion: reduce) {
+  .note-body {
+    overflow-y: auto;
+  }
+  .note-copy-loop,
+  .note-toggle {
+    display: none;
+  }
+}
+@keyframes note-roll {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+/* A photograph in place of a drawing (components/ui/Still.tsx): as taken, with a hairline edge over it. */
+.still::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgb(30 22 64 / 0.08);
+}
+/* The bloom panel: the page's saturated colour, laid out as a band (components/ui/EmptyStateFrame.tsx). Light falls on it
+   from the top left, a trace of saffron warms the foot, and grain lies over it, as on Home's greeting band. */
+.on-bloom {
+  --paper: #5a3fc0;
+  --field: rgb(255 255 255 / 0.12);
+  --ink: #ffffff;
+  --ink-soft: rgb(255 255 255 / 0.86);
+  --line: rgb(255 255 255 / 0.28);
+  --accent: #ffffff;
+  --on-accent: #3b2791;
+  --accent-strong: #f1ecff;
+  --accent-wash: rgb(255 255 255 / 0.14);
+  --accent-line: rgb(255 255 255 / 0.4);
+  --paper-deep: rgb(255 255 255 / 0.16);
+  color: var(--ink);
+}
+.empty-band {
+  border-radius: 1.5rem;
+  background:
+    var(--grain-night), radial-gradient(70% 90% at 0% 0%, rgb(255 255 255 / 0.2), transparent 70%),
+    radial-gradient(55% 70% at 100% 100%, rgb(244 181 63 / 0.16), transparent 70%), #5a3fc0;
+  box-shadow: var(--shadow-card);
+}
+/* A point on the panel: a soft chip with a lit top edge. From 768 px the second and third sit a little in from the first. */
+.note-chip {
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.14);
+  padding: 0.7rem 1rem;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    0 8px 16px -10px rgb(20 10 60 / 0.55);
+}
+@media (width >= 48rem) {
+  .note-copy > li:nth-child(2) {
+    margin-left: 1.75rem;
+  }
+  .note-copy > li:nth-child(3) {
+    margin-left: 0.75rem;
+  }
+}
+}
+
+@layer components {
+/* Home's greeting (app/(app)/dev/GreetingBand.tsx; P25, P29): Nairobi at this time of day, edge to edge behind the
+   words, under a violet tint. The words sit in the middle, centred, as on a campaign banner; the tint is deepest right
+   under them (a dark violet at 86 %: the lightest photograph pixel under it comes out at 9:1 against white text, so every
+   line keeps AA) and eases to the bloom colour at the edges, where the photograph shows through. On every width the
+   photograph fills the band (the first screen's LCP element on a phone, so its markup is unchanged). */
 .greeting-band {
   position: relative;
   isolation: isolate;
@@ -1801,12 +1969,82 @@ time,
   flex-direction: column;
   overflow: hidden;
   border-radius: 1.5rem;
-  background: var(--night);
+  background: var(--grain-night), #5a3fc0;
   box-shadow: var(--shadow-card);
 }
+.greeting-band h1 {
+  text-shadow: 0 2px 18px rgb(30 16 90 / 0.35);
+}
+/* Trial (the owner asked to see Home without the Nairobi photograph): the photograph is hidden and the band carries a
+   drawn ground instead, as the pasted colour banners do: a pool of light, a saffron disc half off the lower right edge
+   and, from the top right corner, rings of a signal going out, as on a call. ::before holds the rings at rest; ::after
+   sends them outward again and again (a button pauses it) and is gone under reduced motion. Delete the
+   photograph's markup with these rules when it is decided. */
 .greeting-photo {
-  position: relative;
-  height: 9rem;
+  display: none;
+}
+.greeting-band {
+  background:
+    var(--grain-night),
+    radial-gradient(circle 5.5rem at 97% 104%, rgb(244 181 63 / 0.95) 0 97%, transparent 100%),
+    radial-gradient(60% 120% at 0% 0%, rgb(255 255 255 / 0.22), transparent 70%),
+    linear-gradient(120deg, #4a2fae 0%, #5a3fc0 55%, #7a5ce0 100%);
+}
+.greeting-band::before,
+.greeting-band::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  transform-origin: 100% 0;
+  background: repeating-radial-gradient(
+    circle at 100% 0%,
+    transparent 0 2.75rem,
+    rgb(255 255 255 / 0.3) 2.75rem calc(2.75rem + 1.5px),
+    transparent calc(2.75rem + 1.5px) 5.5rem
+  );
+  -webkit-mask-image: radial-gradient(circle at 100% 0%, #000 0, rgb(0 0 0 / 0.55) 16rem, transparent 29rem);
+  mask-image: radial-gradient(circle at 100% 0%, #000 0, rgb(0 0 0 / 0.55) 16rem, transparent 29rem);
+}
+.greeting-band::after {
+  opacity: 0;
+}
+/* The rings go out for as long as the page is open, two waves half a cycle apart; the button stops them. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .greeting-band::before,
+  .greeting-band::after {
+    animation: greeting-ripple 3.2s ease-out infinite;
+  }
+  .greeting-band::before {
+    animation-delay: -1.6s;
+  }
+  .greeting-band[data-paused]::before,
+  .greeting-band[data-paused]::after {
+    animation: none;
+  }
+}
+.greeting-pause {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 2;
+  color: #fff;
+}
+@keyframes greeting-ripple {
+  from {
+    opacity: 0.9;
+    transform: scale(0.55);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+.greeting-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
 }
 .greeting-photo picture,
 .greeting-photo img {
@@ -1820,35 +2058,41 @@ time,
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 55%, var(--night) 100%);
+  background:
+    var(--grain-night),
+    linear-gradient(90deg, rgb(62 40 160 / 0.94) 0, rgb(70 48 175 / 0.88) 44%, rgb(90 63 192 / 0.4) 74%, rgb(90 63 192 / 0.1) 100%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.16), transparent 38%);
 }
 .greeting-body {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 0.5rem 1.25rem 1.5rem;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 16rem;
+  padding: 2.5rem 1.25rem;
+  text-align: left;
+}
+/* The words keep to the left, on the solid side of the tint; the photograph shows on the right. */
+.greeting-body > * {
+  max-width: min(100%, 34rem);
+}
+.greeting-photo picture,
+.greeting-photo img {
+  object-position: 80% 40%;
+}
+/* The date, as a pill of light on the tint. */
+.greeting-body .page-eyebrow {
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 9999px;
+  background: rgb(36 22 100 / 0.38);
+  color: #fff;
+  padding: 0.3rem 0.85rem;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22);
 }
 @media (width >= 40rem) {
-  .greeting-photo {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    height: auto;
-  }
-  .greeting-photo::after {
-    background: linear-gradient(
-      90deg,
-      rgb(30 22 64 / 0.94) 0,
-      rgb(30 22 64 / 0.94) 34rem,
-      rgb(30 22 64 / 0.35) calc(34rem + 22%),
-      rgb(30 22 64 / 0.15) 100%
-    );
-  }
   .greeting-body {
-    min-height: 16.5rem;
-    max-width: 34rem;
-    justify-content: center;
-    padding: 2.5rem;
+    min-height: 19rem;
+    padding: 3rem 2.5rem;
   }
 }
 }
@@ -2170,6 +2414,422 @@ time,
    Outside any layer, so it wins over the banner's own utilities. */
 html[data-demo-banner-hidden] [data-demo-banner] {
   display: none;
+}
+
+/* Your pulse (components/pulse/Pulse.tsx): an analogue clock and a chart that turns through four forms. The forms share
+   one drawing; the showing one (`[data-form]` on the svg) fades in and grows, the rest fade out, so a turn is one motion.
+   Bars rise from the baseline, the line draws itself, the area fills under it, the ring sweeps round. The clock's
+   second hand ticks with a small overshoot, like a quartz movement. Reduced motion: no transitions, no second hand (its media query says `screen and` so the file's last plain
+   reduced-motion block, which a test reads, stays the last). */
+.pulse-chart .pulse-g {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 450ms var(--ease-out);
+}
+.pulse-chart[data-form="bars"] .pulse-g-bars,
+.pulse-chart[data-form="line"] .pulse-g-line,
+.pulse-chart[data-form="area"] .pulse-g-area,
+.pulse-chart[data-form="donut"] .pulse-g-donut {
+  opacity: 1;
+}
+.pulse-chart[data-form="donut"] .pulse-scale {
+  opacity: 0;
+}
+.pulse-scale {
+  transition: opacity 450ms var(--ease-out);
+}
+.pulse-bar {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scaleY(0.05);
+  transition: transform 700ms var(--ease-out) calc(var(--i, 0) * 45ms);
+}
+.pulse-chart[data-form="bars"] .pulse-bar {
+  transform: none;
+}
+.pulse-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1100ms var(--ease-out);
+}
+.pulse-chart[data-form="line"] .pulse-g-line .pulse-draw,
+.pulse-chart[data-form="area"] .pulse-g-area .pulse-draw {
+  stroke-dashoffset: 0;
+}
+.pulse-dot {
+  opacity: 0;
+  transition: opacity 300ms var(--ease-out) calc(300ms + var(--i, 0) * 80ms);
+}
+.pulse-chart[data-form="line"] .pulse-dot {
+  opacity: 1;
+}
+.pulse-fill {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scaleY(0.3);
+  transition:
+    opacity 700ms var(--ease-out) 250ms,
+    transform 900ms var(--ease-out) 150ms;
+}
+.pulse-chart[data-form="area"] .pulse-fill {
+  opacity: 0.18;
+  transform: none;
+}
+.pulse-slice {
+  stroke-dasharray: 0 100;
+  transition: stroke-dasharray 900ms var(--ease-out) calc(var(--i, 0) * 90ms);
+}
+.pulse-chart[data-form="donut"] .pulse-slice {
+  stroke-dasharray: var(--len) calc(100 - var(--len));
+}
+
+.pulse-hand {
+  transform-origin: 60px 60px;
+  transition: transform 1s linear;
+}
+.pulse-second {
+  transition: transform 320ms cubic-bezier(0.4, 2.1, 0.5, 1);
+}
+.pulse-face[data-snap] .pulse-hand {
+  transition: none;
+}
+.pulse-face[data-still] .pulse-second {
+  display: none;
+}
+
+/* A form's name: a segment of one soft track, 44 px tall; pressed is the one showing (light fill, bloom text). */
+.pulse-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: 9999px;
+  background: var(--accent-wash);
+  padding: 0.25rem;
+}
+.pulse-tab {
+  min-height: 2.75rem;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  background: transparent;
+  padding: 0 1rem;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+.pulse-tab:hover {
+  background: rgb(90 63 192 / 0.08);
+  color: var(--ink);
+}
+.pulse-tab[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 650;
+  box-shadow: 0 6px 14px -8px rgb(40 24 110 / 0.6);
+}
+/* A panel on the white card: a faint violet wash from the top, a lit top edge, a soft shadow below. */
+.pulse-panel {
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: linear-gradient(180deg, var(--accent-wash), var(--field) 70%);
+  padding: 1.25rem;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 12px 24px -18px rgb(40 24 110 / 0.35);
+}
+/* A kind in the ring's legend: a chip with its colour. */
+.pulse-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 9999px;
+  background: var(--field);
+  padding: 0.25rem 0.75rem;
+  color: var(--ink);
+}
+@media screen and (prefers-reduced-motion: reduce) {
+  .pulse-chart *,
+  .pulse-hand {
+    transition: none !important;
+  }
+  .pulse-second {
+    display: none;
+  }
+}
+
+/* The drawings of empty and quiet states (components/ui/Illustration.tsx): at rest and complete by default (the jar
+   full, the hourglass half run); they move only when motion is welcome. The marbles fall into the jar one by one, each
+   on its own timeline of one 20 s round (generated: marble i lands at 0.6s + i × 0.8s), sit, and fade together
+   before the next round; the sand runs, the needle is nudged and settles. */
+.illus {
+  --illus-coral: #e8705f; /* coral: the compass's north, a marble; decorative */
+}
+.illus-sand-top,
+.illus-sand-bottom {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.illus-sand-top {
+  transform: scaleY(0.5);
+}
+.illus-sand-bottom {
+  transform: scaleY(0.5);
+}
+.illus-stream {
+  opacity: 0;
+}
+.illus-needle {
+  transform-origin: 120px 54px;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .illus-marble {
+    animation-duration: 20s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+  }
+  .illus-m0 { animation-name: illus-m0; }
+  .illus-m1 { animation-name: illus-m1; }
+  .illus-m2 { animation-name: illus-m2; }
+  .illus-m3 { animation-name: illus-m3; }
+  .illus-m4 { animation-name: illus-m4; }
+  .illus-m5 { animation-name: illus-m5; }
+  .illus-m6 { animation-name: illus-m6; }
+  .illus-m7 { animation-name: illus-m7; }
+  .illus-m8 { animation-name: illus-m8; }
+  .illus-m9 { animation-name: illus-m9; }
+  .illus-m10 { animation-name: illus-m10; }
+  .illus-m11 { animation-name: illus-m11; }
+  .illus-m12 { animation-name: illus-m12; }
+  .illus-m13 { animation-name: illus-m13; }
+  .illus-sand-top {
+    animation: illus-sand-down 9s linear infinite;
+  }
+  .illus-sand-bottom {
+    animation: illus-sand-up 9s linear infinite;
+  }
+  .illus-stream {
+    stroke-dasharray: 2 5;
+    animation: illus-stream 9s linear infinite;
+  }
+  .illus-needle {
+    animation: illus-swing 9s ease-out infinite;
+  }
+  .illus-spark {
+    animation: illus-twinkle 2.4s ease-in-out infinite;
+  }
+  .illus-spark-b {
+    animation-delay: 0.8s;
+  }
+  .illus-spark-c {
+    animation-delay: 1.5s;
+  }
+}
+@keyframes illus-m0 {
+  0% { opacity: 0; transform: translateY(-83.5px); }
+  3% { opacity: 0; transform: translateY(-83.5px); animation-timing-function: linear; }
+  3.4% { opacity: 1; transform: translateY(-79.3px); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+  7.75% { opacity: 1; transform: translateY(0); animation-timing-function: cubic-bezier(0, 0.5, 0.5, 1); }
+  8.85% { opacity: 1; transform: translateY(-5px); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+  9.85% { opacity: 1; transform: translateY(0); }
+  88% { opacity: 1; transform: translateY(0); }
+  92% { opacity: 0; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-83.5px); }
+}
+@keyframes illus-m1 {
+  0% { opacity: 0; transform: translateY(-83.5px); }
+  7% { opacity: 0; transform: translateY(-83.5px); animation-timing-function: linear; }
+  7.4% { opacity: 1; transform: translateY(-79.3px); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+  11.75% { opacity: 1; transform: translateY(0); animation-timing-function: cubic-bezier(0, 0.5, 0.5, 1); }
+  12.85% { opacity: 1; transform: translateY(-5px); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+  13.85% { opacity: 1; transform: translateY(0); }
+  88% { opacity: 1; transform: translateY(0); }
+  92% { opacity: 0; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-83.5px); }
+}
+@keyframes illus-m2 {
+  0% { opacity: 0; transform: translateY(-83.5px); }
+  11% { opacity: 0; transform: translateY(-83.5px); animation-timing-function: linear; }
+  11.4% { opacity: 1; transform: translateY(-79.3px); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+  15.75% { opacity: 1; transform: translateY(0); animation-timing-function: cubic-bezier(0, 0.5, 0.5, 1); }
+  16.85% { opacity: 1; transform: translateY(-5px); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+  17.85% { opacity: 1; transform: translateY(0); }
+  88% { opacity: 1; transform: translateY(0); }
+  92% { opacity: 0; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-83.5px); }
+}
+@keyframes illus-m3 {
+  0% { opacity: 0; transform: translateY(-83.5px); }
+  15% { opacity: 0; transform: translateY(-83.5px); animation-timing-function: linear; }
+  15.4% { opacity: 1; transform: translateY(-79.3px); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+  19.75% { opacity: 1; transform: translateY(0); animation-timing-function: cubic-bezier(0, 0.5, 0.5, 1); }
+  20.85% { opacity: 1; transform: translateY(-5px); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+  21.85% { opacity: 1; transform: translateY(0); }
+  88% { opacity: 1; transform: translateY(0); }
+  92% { opacity: 0; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-83.5px); }
+}
+@keyframes illus-m4 {
+  0% { opacity: 0; transform: translateY(-70.5px); }
+  19% { opacity: 0; transform: translateY(-70.5px); animation-timing-function: linear; }
+  19.4% { opacity: 1; transform: translateY(-67.0px); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+  23.75% { opacity: 1; transform: translateY(0); animation-timing-function: cubic-bezier(0, 0.5, 0.5, 1); }
+  24.85% { opacity: 1; transform: translateY(-5px); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+  25.85% { opacity: 1; transform: translateY(0); }
+  88% { opacity: 1; transform: translateY(0); }
+  92% { opacity: 0; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-70.5px); }
+}
+@keyframes illus-m5 {
+  0% { opacity: 0; transform: translateY(-70.5px); }
+  23% { opacity: 0; transform: translateY(-70.5px); animation-timing-function: linear; }
+  23.4% { opacity: 1; transform: translateY(-67.0px); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+  27.75% { opacity: 1; transform: translateY(0); animation-timing-function: cubic-bezier(0, 0.5, 0.5, 1); }
+  28.85% { opacity: 1; transform: translateY(-5px); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+  29.85% { opacity: 1; transform: translateY(0); }
+  88% { opacity: 1; transform: translateY(0); }
+  92% { opacity: 0; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-70.5px); }
+}
+@keyframes illus-m6 {
+  0% { opacity: 0; transform: translateY(-70.5px); }
+  27% { opacity: 0; transform: translateY(-70.5px); animation-timing-function: linear; }
+  27.4% { opacity: 1; transform: translateY(-67.0px); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+  31.75% { opacity: 1; transform: translateY(0); animation-timing-function: cubic-bezier(0, 0.5, 0.5, 1); }
+  32.85% { opacity: 1; transform: translateY(-5px); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+  33.85% { opacity: 1; transform: translateY(0); }
+  88% { opacity: 1; transform: translateY(0); }
+  92% { opacity: 0; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-70.5px); }
+}
+@keyframes illus-m7 {
+  0% { opacity: 0; transform: translateY(-57.5px); }
+  31% { opacity: 0; transform: translateY(-57.5px); animation-timing-function: linear; }
+  31.4% { opacity: 1; transform: translateY(-54.6px); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+  35.75% { opacity: 1; transform: translateY(0); animation-timing-function: cubic-bezier(0, 0.5, 0.5, 1); }
+  36.85% { opacity: 1; transform: translateY(-5px); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+  37.85% { opacity: 1; transform: translateY(0); }
+  88% { opacity: 1; transform: translateY(0); }
+  92% { opacity: 0; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-57.5px); }
+}
+@keyframes illus-m8 {
+  0% { opacity: 0; transform: translateY(-57.5px); }
+  35% { opacity: 0; transform: translateY(-57.5px); animation-timing-function: linear; }
+  35.4% { opacity: 1; transform: translateY(-54.6px); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+  39.75% { opacity: 1; transform: translateY(0); animation-timing-function: cubic-bezier(0, 0.5, 0.5, 1); }
+  40.85% { opacity: 1; transform: translateY(-5px); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+  41.85% { opacity: 1; transform: translateY(0); }
+  88% { opacity: 1; transform: translateY(0); }
+  92% { opacity: 0; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-57.5px); }
+}
+@keyframes illus-m9 {
+  0% { opacity: 0; transform: translateY(-57.5px); }
+  39% { opacity: 0; transform: translateY(-57.5px); animation-timing-function: linear; }
+  39.4% { opacity: 1; transform: translateY(-54.6px); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+  43.75% { opacity: 1; transform: translateY(0); animation-timing-function: cubic-bezier(0, 0.5, 0.5, 1); }
+  44.85% { opacity: 1; transform: translateY(-5px); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+  45.85% { opacity: 1; transform: translateY(0); }
+  88% { opacity: 1; transform: translateY(0); }
+  92% { opacity: 0; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-57.5px); }
+}
+@keyframes illus-m10 {
+  0% { opacity: 0; transform: translateY(-57.5px); }
+  43% { opacity: 0; transform: translateY(-57.5px); animation-timing-function: linear; }
+  43.4% { opacity: 1; transform: translateY(-54.6px); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+  47.75% { opacity: 1; transform: translateY(0); animation-timing-function: cubic-bezier(0, 0.5, 0.5, 1); }
+  48.85% { opacity: 1; transform: translateY(-5px); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+  49.85% { opacity: 1; transform: translateY(0); }
+  88% { opacity: 1; transform: translateY(0); }
+  92% { opacity: 0; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-57.5px); }
+}
+@keyframes illus-m11 {
+  0% { opacity: 0; transform: translateY(-44.5px); }
+  47% { opacity: 0; transform: translateY(-44.5px); animation-timing-function: linear; }
+  47.4% { opacity: 1; transform: translateY(-42.3px); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+  51.75% { opacity: 1; transform: translateY(0); animation-timing-function: cubic-bezier(0, 0.5, 0.5, 1); }
+  52.85% { opacity: 1; transform: translateY(-5px); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+  53.85% { opacity: 1; transform: translateY(0); }
+  88% { opacity: 1; transform: translateY(0); }
+  92% { opacity: 0; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-44.5px); }
+}
+@keyframes illus-m12 {
+  0% { opacity: 0; transform: translateY(-44.5px); }
+  51% { opacity: 0; transform: translateY(-44.5px); animation-timing-function: linear; }
+  51.4% { opacity: 1; transform: translateY(-42.3px); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+  55.75% { opacity: 1; transform: translateY(0); animation-timing-function: cubic-bezier(0, 0.5, 0.5, 1); }
+  56.85% { opacity: 1; transform: translateY(-5px); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+  57.85% { opacity: 1; transform: translateY(0); }
+  88% { opacity: 1; transform: translateY(0); }
+  92% { opacity: 0; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-44.5px); }
+}
+@keyframes illus-m13 {
+  0% { opacity: 0; transform: translateY(-44.5px); }
+  55% { opacity: 0; transform: translateY(-44.5px); animation-timing-function: linear; }
+  55.4% { opacity: 1; transform: translateY(-42.3px); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+  59.75% { opacity: 1; transform: translateY(0); animation-timing-function: cubic-bezier(0, 0.5, 0.5, 1); }
+  60.85% { opacity: 1; transform: translateY(-5px); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+  61.85% { opacity: 1; transform: translateY(0); }
+  88% { opacity: 1; transform: translateY(0); }
+  92% { opacity: 0; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-44.5px); }
+}
+@keyframes illus-sand-down {
+  0% { opacity: 0; transform: scaleY(1); }
+  2% { opacity: 1; transform: scaleY(1); }
+  88% { opacity: 1; transform: scaleY(0.03); }
+  94% { opacity: 1; transform: scaleY(0.03); }
+  99% { opacity: 0; transform: scaleY(0.03); }
+  100% { opacity: 0; transform: scaleY(1); }
+}
+@keyframes illus-sand-up {
+  0% { opacity: 0; transform: scaleY(0.03); }
+  2% { opacity: 1; transform: scaleY(0.03); }
+  88% { opacity: 1; transform: scaleY(1); }
+  94% { opacity: 1; transform: scaleY(1); }
+  99% { opacity: 0; transform: scaleY(1); }
+  100% { opacity: 0; transform: scaleY(0.03); }
+}
+@keyframes illus-stream {
+  0% { opacity: 0; stroke-dashoffset: 0; }
+  3% { opacity: 1; }
+  86% { opacity: 1; }
+  90% { opacity: 0; stroke-dashoffset: -70; }
+  100% { opacity: 0; stroke-dashoffset: -70; }
+}
+@keyframes illus-swing {
+  0%, 55% { transform: rotate(0deg); }
+  58% { transform: rotate(-48deg); }
+  66% { transform: rotate(28deg); }
+  74% { transform: rotate(-14deg); }
+  82% { transform: rotate(7deg); }
+  90% { transform: rotate(-2deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes illus-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+/* The pulse card is pure white (the field colour; the dark theme keeps its own field), the chart and the clock in bloom,
+   saffron and leaf; its coral is the one colour the tokens lack, 4.2:1 on white. */
+.pulse-card {
+  --pulse-coral: #d6523c;
+  background: var(--field);
+}
+html[data-theme="dark"] .pulse-card {
+  --pulse-coral: #f2907f;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]):not([data-theme="dark"]) .pulse-card {
+    --pulse-coral: #f2907f;
+  }
 }
 
 /* The server-drawn offline banner (components/offline/OfflineSlot.tsx) shows only while the page is read offline

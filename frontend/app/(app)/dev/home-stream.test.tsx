@@ -34,7 +34,8 @@ vi.mock("next-intl/server", () => ({
   getTranslations: async (namespace: string) => createTranslator({ locale: "en", messages: en, namespace: namespace as never }),
   getLocale: async () => "en",
 }));
-vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => undefined }), headers: async () => new Headers() }));
+// `headers()` returns a settled promise, as React's `use` (an empty state's photograph, P29) reads it synchronously.
+vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => undefined }), headers: () => { const sent = new Headers(); return Object.assign(Promise.resolve(sent), { status: "fulfilled", value: sent }); } }));
 vi.mock("next/navigation", () => ({ redirect: vi.fn(), useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }) }));
 vi.mock("@/lib/i18n/client-strings", () => ({ clientStrings: async () => ({}) }));
 vi.mock("@/components/tour/FirstLoginTour", () => ({ FirstLoginTour: () => null }));

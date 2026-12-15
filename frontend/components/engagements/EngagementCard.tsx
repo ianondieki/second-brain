@@ -72,10 +72,9 @@ export function EngagementCard({
       data-engagement={item.id}
       data-turn={mineTurn ? "mine" : undefined}
       className={cn(
-        "relative flex min-w-0 flex-col gap-3 rounded-panel border border-line bg-field p-4 sm:p-5",
-        "transition-[border-color,box-shadow] duration-(--motion-fast) hover:border-accent-line",
+        "lit relative flex min-w-0 flex-col gap-3 rounded-panel border border-line bg-field p-4 shadow-card sm:p-5",
+        "transition-[border-color,box-shadow,transform,--spot-a] duration-(--motion-fast) hover:-translate-y-0.5 hover:border-accent-line hover:shadow-overlay motion-reduce:transform-none",
         "has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-accent",
-        mineTurn && "shadow-card",
       )}
     >
       {niche !== undefined ? (

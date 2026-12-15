@@ -109,13 +109,20 @@ describe("Credits", () => {
     for (const photo of [...STRIP.map((c) => c.photo), NATIONWIDE]) expect(CREDITED).toContain(photo);
     for (const photo of CREDITED) {
       const line = container.querySelector<HTMLElement>(`[data-credit='${photo.slug}']`)!;
+      expect(line.textContent).toContain(`by ${photo.author}`);
+      expect(line.textContent).toContain(photo.title);
+      if (!photo.source_url) {
+        // Owner-supplied photographs: no file page or licence page yet, so the credit is plain text (to be confirmed).
+        expect(within(line).queryByRole("link")).toBeNull();
+        continue;
+      }
       const work = within(line).getByRole("link", { name: photo.title });
       expect(work.getAttribute("href")).toBe(photo.source_url);
-      expect(work.getAttribute("href")).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
       expect(within(line).getByRole("link", { name: photo.licence }).getAttribute("href")).toBe(photo.licence_url);
-      expect(line.textContent).toContain(`by ${photo.author}`);
-      // What was changed, as the index records it ("resized", "cropped and resized"; P25 credits every photograph).
-      expect(line.textContent).toMatch(new RegExp(`; ${photo.changes}, via Wikimedia Commons\\.$`));
+      if (photo.source_url.startsWith("https://commons.wikimedia.org/wiki/File:")) {
+        // What was changed, as the index records it ("resized", "cropped and resized"; P25 credits every photograph).
+        expect(line.textContent).toMatch(new RegExp(`; ${photo.changes}, via Wikimedia Commons\\.$`));
+      }
     }
   });
 });

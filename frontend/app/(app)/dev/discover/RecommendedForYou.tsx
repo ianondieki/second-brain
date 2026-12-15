@@ -44,6 +44,7 @@ const GRID: Record<number, string> = { 1: "", 2: "md:grid-cols-2", 3: "md:grid-c
  */
 export function RecommendedForYou({ state }: { state: RecommendationsState }) {
   const t = useTranslations("recommendations");
+  const tn = useTranslations("emptyNotes");
   return (
     <Section
       title={t("title")}
@@ -78,7 +79,12 @@ export function RecommendedForYou({ state }: { state: RecommendationsState }) {
           </p>
         </>
       ) : state.kind === "noNiches" ? (
-        <EmptyState sentence={t("noNiches")} action={t("noNichesAction")} href={NICHES_PATH} />
+        <EmptyState
+          sentence={t("noNiches")}
+          action={t("noNichesAction")}
+          href={NICHES_PATH}
+          note={{ title: tn("niches.title"), paragraphs: [tn("niches.p1"), tn("niches.p2"), tn("niches.p3")], pauseLabel: tn("pause"), playLabel: tn("play") }}
+        />
       ) : (
         <EmptyState
           sentence={state.kind === "empty" ? t("empty") : t("unavailable")}
@@ -114,7 +120,7 @@ export function RecommendationRow({ item }: { item: Recommendation }) {
       aria-labelledby={titleId}
       data-recommendation={item.problem.id}
       data-decision={decision}
-      className="relative flex h-full min-w-0 flex-col rounded-panel border border-line bg-field p-4 transition-[border-color] duration-(--motion-fast) hover:border-accent-line sm:p-5"
+      className="lit relative flex h-full min-w-0 flex-col rounded-panel border border-line bg-field p-4 shadow-card transition-[border-color,box-shadow,transform,--spot-a] duration-(--motion-fast) hover:-translate-y-0.5 hover:border-accent-line hover:shadow-overlay motion-reduce:transform-none sm:p-5"
     >
       <CardBand niche={item.problem.niche} county={item.problem.county_code} forOrganisation={item.problem.source === "org_brief"} />
       <h3 id={titleId} className="text-base leading-snug font-semibold text-pretty [overflow-wrap:anywhere] text-ink">

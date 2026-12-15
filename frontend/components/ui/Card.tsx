@@ -29,9 +29,9 @@ export interface CardProps extends HTMLAttributes<HTMLElement> {
 }
 
 const VARIANTS = {
-  raised: "border border-line bg-field shadow-card",
+  raised: "lit border border-line bg-field shadow-card",
   flat: "border border-line bg-field",
-  wash: "bg-accent-wash",
+  wash: "grain bg-accent-wash",
   bare: "",
 } as const;
 
@@ -44,7 +44,7 @@ export function Card({ as: Tag = "div", variant = "raised", padding = "md", inte
         VARIANTS[variant],
         padding === "md" ? "p-5" : padding === "sm" ? "p-4" : null,
         interactive &&
-          "transition-[border-color,box-shadow] duration-(--motion-fast) hover:border-accent-line hover:shadow-overlay " +
+          "transition-[border-color,box-shadow,--spot-a] duration-(--motion-fast) hover:border-accent-line hover:shadow-overlay " +
             "has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-accent",
         className,
       )}

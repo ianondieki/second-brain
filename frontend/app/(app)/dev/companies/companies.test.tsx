@@ -4,6 +4,8 @@ import { afterEach, describe, expect, it } from "vitest";
 import { renderWithIntl } from "@/test/intl";
 
 import { DirectoryFilters } from "./DirectoryFilters";
+import { ALL_PHOTOS } from "@/lib/photos/photos";
+
 import { sectionBands } from "./bands";
 import { DirectoryResults } from "./DirectoryResults";
 import {
@@ -387,7 +389,7 @@ describe("DirectoryResults", () => {
     expect(screen.queryByText(/\d+ organisations?$/)).toBeNull();
   });
 
-  it("gives four Nairobi universities four different Nairobi photographs, never another institution's, in three crops", () => {
+  it("gives four universities four different scenes of people at work, never another institution's, in three crops", () => {
     const HIGHER_ED = {
       id: "0199a000-0000-7000-8000-0000000000e1",
       slug: "higher-education",
@@ -416,11 +418,13 @@ describe("DirectoryResults", () => {
     );
     const bands = [...container.querySelectorAll("[data-niche-band]")];
     const files = bands.map((band) => band.getAttribute("data-niche-band"));
-    // The county's own photographs in turn, the county role first; never a niche's photograph of a named campus.
-    expect(files[0]).toBe("nairobi-jacaranda");
+    // Four different photographs of people at work, never a landscape and never a named institution's premises.
     expect(new Set(files).size).toBe(4);
-    expect(files).not.toContain("nairobi-strathmore-campus");
-    expect(files.every((slug) => slug?.startsWith("nairobi-"))).toBe(true);
+    for (const slug of files) {
+      const shown = ALL_PHOTOS.find((p) => p.slug === slug)!;
+      expect(shown.role).toBe("scene");
+      expect(shown.institution).toBeFalsy();
+    }
     expect(bands.map((band) => band.getAttribute("data-band-position"))).toEqual(["top", "center", "bottom", "top"]);
     const images = [...container.querySelectorAll<HTMLImageElement>("[data-niche-band] img")];
     expect(images.map((img) => img.className)).toEqual([
@@ -454,31 +458,23 @@ describe("DirectoryResults", () => {
     ).toEqual(["eager", "lazy", "lazy"]);
   });
 
-  it("keeps a one-photograph county's file and cycles its crop; without one, the niche's mark; else the lattice", () => {
-    const nakuru = org({ county: { code: "KE-31", name: "Nakuru" } });
-    expect(sectionBands([nakuru, nakuru, nakuru, nakuru], "higher-education")).toEqual([
-      { photo: "nakuru-lake", position: "top" },
-      { photo: "nakuru-lake", position: "center" },
-      { photo: "nakuru-lake", position: "bottom" },
-      { photo: "nakuru-lake", position: "top" },
-    ]);
-    // Kajiado's only photograph is the retail niche's market: not the county's, so the organisation's niche mark, but
-    // never one of a named organisation's premises (ICT's is Longonot earth station): the lattice instead.
-    const kajiado = (slug: string) =>
-      org({ county: { code: "KE-10", name: "Kajiado" }, niches: [{ ...TELECOMS, slug }] });
-    const unknown = org({ county: { code: "KE-01", name: "Baringo" }, niches: [] });
-    expect(
-      sectionBands([kajiado("agriculture"), kajiado("networks-telecommunications"), unknown], "a-niche-added-later"),
-    ).toEqual([
-      { photo: "kenya-tea", position: "top" },
-      { photo: null, position: "center" },
-      { photo: null, position: "bottom" },
-    ]);
-    // The same for the other named premises: Education's campus, the public sector's city hall, health's dispensary,
-    // energy's wind farm.
-    for (const slug of ["higher-education", "county-government", "health", "energy"]) {
-      expect(sectionBands([kajiado(slug)], slug)[0]!.photo).toBeNull();
+  it("picks scenes by kind of organisation, carries on from the section above, and keeps the crops turning", () => {
+    const uni = org({ kind: "university_tvet", county: { code: "KE-31", name: "Nakuru" } });
+    const bank = org({ kind: "sacco_mfi", county: { code: "KE-31", name: "Nakuru" } });
+    const odd = org({ kind: "unheard_of" as never, county: { code: "KE-10", name: "Kajiado" } });
+    const first = sectionBands([uni, uni, uni, uni], "higher-education");
+    expect(first.map((b) => b.position)).toEqual(["top", "center", "bottom", "top"]);
+    expect(new Set(first.map((b) => b.photo)).size).toBe(4);
+    // The next section carries on from the four above it: its first card is the fifth position, not the first again.
+    expect(sectionBands([uni], "higher-education", 4)[0]!.position).toBe("center");
+    for (const { photo } of [...first, ...sectionBands([bank, bank, odd], "a-niche-added-later")]) {
+      const shown = ALL_PHOTOS.find((p) => p.slug === photo)!;
+      // Whatever the county: no landscape, no named premises, and sharp enough for the card's column.
+      expect(shown.role).toBe("scene");
+      expect(shown.institution).toBeFalsy();
+      expect(shown.width).toBeGreaterThanOrEqual(1000);
     }
+    expect(sectionBands([bank], "x")[0]!.photo).not.toBe(first[0]!.photo);
   });
 
   it("links each organisation with the list's filters and page", () => {

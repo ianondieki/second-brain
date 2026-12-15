@@ -2,7 +2,7 @@ import { ALL_PHOTOS, photo, type Photo } from "./photos";
 
 export type DayPart = "morning" | "afternoon" | "evening";
 
-/** Until P25-A's Nairobi morning: the P24 skyline serves the morning and the afternoon, golden hour the evening. */
+/** Until a Nairobi morning (none now): the P24 skyline serves the morning and the afternoon, golden hour the evening. */
 const INTERIM: Record<DayPart, string> = {
   morning: "nairobi-skyline",
   afternoon: "nairobi-skyline",

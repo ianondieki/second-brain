@@ -7,6 +7,7 @@ import { ClientStrings } from "@/components/ClientStrings";
 import { IntlScope } from "@/components/IntlScope";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { getSignedIn } from "@/lib/api/server";
+import { clerkPublishableKey } from "@/lib/auth/clerk";
 import { homeOf } from "@/lib/auth/routing";
 import { clientStrings } from "@/lib/i18n/client-strings";
 import { returnPathParam } from "@/lib/return-path";
@@ -35,7 +36,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
       <IntlScope namespaces={["login", "fields", "validation", "errors"]}>
         {/* The password field's show/hide words are server-formatted (components/ui/PasswordField.tsx). */}
         <ClientStrings strings={await clientStrings(["fields"])}>
-          <LoginForm next={next} />
+          <LoginForm next={next} clerkKey={clerkPublishableKey()} />
         </ClientStrings>
       </IntlScope>
     </AuthShell>

@@ -489,6 +489,31 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/auth/clerk/exchange": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Clerk Exchange
+         * @description Trade a Clerk session token for an ordinary Bridge session (404 when Clerk is not configured). The token is
+         *     checked against the issuer's keys, the address read from Clerk's Backend API (only a verified primary address
+         *     counts), the Clerk session must still be active, and each Clerk session is accepted once. Errors:
+         *     clerk_token_invalid (401), clerk_email_unverified (422), clerk_no_account (409, login only: go to signup),
+         *     clerk_failed (403/409), clerk_unavailable (503), too_many_attempts (429, 10 a minute from one IP), and for
+         *     ``signup`` the email form's terms and consent codes.
+         */
+        post: operations["clerk_exchange_api_auth_clerk_exchange_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/auth/csrf": {
         parameters: {
             query?: never;
@@ -5645,6 +5670,41 @@ export interface components {
          * @enum {string}
          */
         ClaimStatus: "otp_sent" | "dns_pending" | "pending_review" | "approved" | "rejected" | "disputed" | "withdrawn";
+        /**
+         * ClerkExchangeRequest
+         * @description A Clerk session token for a Bridge session (REQ-AUTH-03). ``login``: an existing account only (a new person is
+         *     sent to signup); ``signup``: sign in, or create an account with ``signup``'s choices (the address comes from
+         *     Clerk).
+         */
+        ClerkExchangeRequest: {
+            /**
+             * Intent
+             * @default login
+             * @enum {string}
+             */
+            intent: "login" | "signup";
+            signup?: components["schemas"]["OAuthSignup"] | null;
+            /** Token */
+            token: string;
+        };
+        /**
+         * ClerkExchangeResponse
+         * @description ``signed_in``: the session cookie is set (``mfa_required``: the second factor comes next). ``check_email``:
+         *     the account's address is not confirmed yet; a link was emailed and no session was started.
+         */
+        ClerkExchangeResponse: {
+            /**
+             * Mfa Required
+             * @default false
+             */
+            mfa_required: boolean;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "signed_in" | "check_email";
+            user?: components["schemas"]["UserOut"] | null;
+        };
         /** CodeRequest */
         CodeRequest: {
             /** Code */
@@ -14705,6 +14765,102 @@ export interface operations {
                 };
             };
             /** @description already_decided or unsourced_name */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorBody"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorBody"];
+                };
+            };
+        };
+    };
+    clerk_exchange_api_auth_clerk_exchange_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClerkExchangeRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClerkExchangeResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorBody"];
+                };
+            };
+            /** @description Payment Required */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorBody"];
+                };
+            };
+            /** @description Conflict */
             409: {
                 headers: {
                     [name: string]: unknown;

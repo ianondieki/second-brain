@@ -53,6 +53,7 @@ LOCKED_ROUTES = frozenset(
         ("POST", "/api/auth/totp/disable"),
         ("POST", "/api/auth/oauth/{provider}/start"),
         ("GET", "/api/auth/oauth/{provider}/callback"),
+        ("POST", "/api/auth/clerk/exchange"),  # REQ-AUTH-03: Clerk sign-in, like OAuth, is off in the demo
         ("DELETE", "/api/auth/identities/{identity_id}"),
         ("PUT", "/api/orgs/{org_id}/members/{user_id}/roles"),
         # The Team page's membership changes (REQ-TEN-02, P28 track C; the niche defaults and the escalation contact

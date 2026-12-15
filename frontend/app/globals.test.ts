@@ -38,13 +38,24 @@ describe("design tokens", () => {
     expect(css).toContain(`--color-${name}: var(--${name});`);
   });
 
-  // Two elevations (D-52): the card's, very soft and wide, and the overlay's; both offset with a blur and tinted from
-  // ink in light mode, from black in dark mode; each is declared for light, dark and the system-dark fallback.
-  it("has a card shadow and an overlay shadow, offset with a soft blur, for both modes", () => {
-    expect(css).toMatch(/--shadow-card: 0 1px 2px rgb\(30 22 64 \/ 0\.06\), 0 12px 32px -16px rgb\(30 22 64 \/ 0\.2\);/);
-    expect(css).toMatch(/--shadow-overlay: 0 24px 48px -20px rgb\(30 22 64 \/ 0\.34\), 0 4px 10px -4px rgb\(30 22 64 \/ 0\.12\);/);
-    expect(css.match(/--shadow-card: 0 /g)).toHaveLength(3);
-    expect(css.match(/--shadow-overlay: 0 /g)).toHaveLength(3);
+  // Two elevations (D-52), lit by one light (P29): each is layered (five shadows, each fainter than the last), tinted
+  // from the ink's violet in light mode and from near-black violet in dark mode, with a 1 px lit rim on the top edge;
+  // each is declared for light, dark and the system-dark fallback, and a night surface carries its own card shadow.
+  it("has a layered card shadow and overlay shadow with a lit rim, for both modes", () => {
+    expect(css).toContain("--shadow-card:\n    inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 1px rgb(52 36 120 / 0.05)");
+    expect(css).toContain("--shadow-overlay:\n    inset 0 1px 0 rgb(255 255 255 / 0.9), 0 2px 3px rgb(52 36 120 / 0.06)");
+    expect(css.match(/--shadow-card:\n\s+inset 0 1px 0 /g)).toHaveLength(4);
+    expect(css.match(/--shadow-overlay:\n\s+inset 0 1px 0 /g)).toHaveLength(3);
+    // Each set of tokens that brings a shadow brings the face light and the grain with it.
+    expect(css.match(/--face-light: /g)).toHaveLength(4);
+    expect(css.match(/--grain: /g)).toHaveLength(4);
+  });
+
+  it("lights a card's face and follows a mouse with a spotlight only where a fine hovering pointer exists", () => {
+    expect(css).toMatch(/@property --spot-a \{\s+syntax: "<number>";/);
+    expect(css).toMatch(/@media \(hover: hover\) and \(pointer: fine\) \{\s+\.lit:hover,\s+\.shadow-card:hover \{\s+--spot-a: 1;/);
+    // Reduced motion: the spotlight is off and does not fade (its media query is not the file's last plain one).
+    expect(css).toMatch(/@media screen and \(prefers-reduced-motion: reduce\) \{\s+\.lit,\s+\.shadow-card \{\s+transition: none;/);
   });
 
   // Dark mode is its own set of steps, not a flip: every colour token the light set declares, the dark set declares.

@@ -164,6 +164,27 @@ class OAuthStartRequest(BaseModel):
     current_password: str | None = Field(default=None, max_length=256)  # link only; ignored otherwise
 
 
+class ClerkExchangeRequest(BaseModel):
+    """A Clerk session token for a Bridge session (REQ-AUTH-03). ``login``: an existing account only (a new person is
+    sent to signup); ``signup``: sign in, or create an account with ``signup``'s choices (the address comes from
+    Clerk)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    token: str = Field(min_length=20, max_length=8192)
+    intent: Literal["login", "signup"] = "login"
+    signup: OAuthSignup | None = None
+
+
+class ClerkExchangeResponse(BaseModel):
+    """``signed_in``: the session cookie is set (``mfa_required``: the second factor comes next). ``check_email``:
+    the account's address is not confirmed yet; a link was emailed and no session was started."""
+
+    status: Literal["signed_in", "check_email"]
+    user: UserOut | None = None
+    mfa_required: bool = False
+
+
 class UnlinkRequest(BaseModel):
     """Removing a sign-in method: the current password when the account has one."""
 

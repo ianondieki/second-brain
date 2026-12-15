@@ -16,6 +16,8 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { AlertIcon, InfoIcon } from "@/components/ui/icons";
 import { Callout } from "@/components/ui/Callout";
 import { ActivityCalendar } from "@/components/activity/ActivityCalendar";
+import { Pulse, type PulseProps } from "@/components/pulse/Pulse";
+import { EXAMPLE_KINDS, exampleWeekly, weekly } from "@/components/pulse/pulse-data";
 import type { Activity } from "@/components/activity/calendar";
 import { Card } from "@/components/ui/Card";
 import { ClockTicker } from "@/components/ui/ClockTicker";
@@ -96,10 +98,11 @@ export async function HomeContent({
   activity = null,
   mine = null,
 }: HomeContentProps) {
-  const [t, th, te, locale] = await Promise.all([
+  const [t, th, te, tn, locale] = await Promise.all([
     getTranslations("devHome"),
     getTranslations("home"),
     getTranslations("eyebrow"),
+    getTranslations("emptyNotes"),
     getLocale(),
   ]);
   const { waiting, others } = homeGroups(engagements);
@@ -239,7 +242,12 @@ export async function HomeContent({
         ) : null}
 
         {engagements.length === 0 ? (
-          <EmptyState sentence={t("empty")} action={t("emptyAction")} href="/dev/ideas" />
+          <EmptyState
+            sentence={t("empty")}
+            action={t("emptyAction")}
+            href="/dev/ideas"
+            note={{ title: tn("homeEngagements.title"), paragraphs: [tn("homeEngagements.p1"), tn("homeEngagements.p2"), tn("homeEngagements.p3")], pauseLabel: tn("pause"), playLabel: tn("play") }}
+          />
         ) : null}
 
         {waiting.length > 0 ? (
@@ -269,6 +277,25 @@ export async function HomeContent({
   );
 }
 
+/** The example kinds shown (under the "Example" label) while a person has no action of their own to chart. */
+const EXAMPLE_KIND_NAMES = ["version_registered", "proposal_published", "message_sent", "engagement_step"] as const;
+
+function pulseFigures(
+  mine: Activity,
+  locale: string,
+  kindLabel: (kind: Activity["kinds"][number]["kind"], count: number) => string,
+): Pick<PulseProps, "weeks" | "weekLabels" | "kinds" | "example"> {
+  const example = mine.total === 0;
+  const series = example ? exampleWeekly(mine.to) : weekly(mine);
+  const kinds = example
+    ? EXAMPLE_KIND_NAMES.map((kind, i) => ({ label: kindLabel(kind, EXAMPLE_KINDS[i]), count: EXAMPLE_KINDS[i] }))
+    : mine.kinds
+        .filter((k) => k.count > 0)
+        .sort((a, b) => b.count - a.count)
+        .map((k) => ({ label: kindLabel(k.kind, k.count), count: k.count }));
+  return { weeks: series.counts, weekLabels: series.starts.map((day) => formatShortDate(locale, day)), kinds, example };
+}
+
 /**
  * Home below what needs the developer: What's happening, the activity calendar, today's five, the week, peers, the
  * recommendations, then the other engagements and the ideas. Its reads start with the tiles' two (the page starts them
@@ -286,11 +313,12 @@ async function HomeBelow({
   now: string;
   reads: Required<Pick<HomeContentProps, "recommended" | "quiz" | "week" | "peers" | "activity" | "mine">>;
 }) {
-  const [t, tr, ta, tc, recommended, quiz, week, peers, activity, mine] = await Promise.all([
+  const [t, tr, ta, tc, locale, recommended, quiz, week, peers, activity, mine] = await Promise.all([
     getTranslations("devHome"),
     getTranslations("tracker"),
     getTranslations("landing.activity"),
     getTranslations("activity"),
+    getLocale(),
     reads.recommended,
     reads.quiz,
     reads.week,
@@ -298,6 +326,9 @@ async function HomeBelow({
     reads.activity,
     reads.mine,
   ]);
+  // The pulse card's figures: the person's last eight weeks and their kinds of action; example figures (labelled) while
+  // they have no action yet.
+  const pulse = mine ? pulseFigures(mine, locale, (kind, count) => tc(`kind.${kind}`, { count })) : null;
   const rowHref = (id: string) => `${ENGAGEMENTS_PATH}/${encodeURIComponent(id)}`;
   return (
     <>
@@ -311,6 +342,38 @@ async function HomeBelow({
             </span>
           </div>
           <Ticker activity={activity} variant="strip" />
+        </Section>
+      ) : null}
+
+      {/* Your pulse: the Nairobi clock and the chart of the last eight weeks that turns through four forms; the person's
+          own counts (labelled example figures while they have no action yet), left out when the read did not answer. */}
+      {pulse ? (
+        <Section title={t("pulse.title")} headingId="home-pulse" data-home="pulse">
+          {/* A pure white card (D-67 reworked at the owner's request): the chart and the clock sit on it in bloom,
+              saffron and leaf. */}
+          <Card variant="bare" className="pulse-card lit border border-line shadow-card">
+            <Pulse
+              {...pulse}
+              now={now}
+              labels={{
+                clock: t("pulse.clock"),
+                chartLabel: t("pulse.chartLabel"),
+                forms: {
+                  bars: t("pulse.form.bars"),
+                  line: t("pulse.form.line"),
+                  area: t("pulse.form.area"),
+                  donut: t("pulse.form.donut"),
+                },
+                perWeek: t("pulse.perWeek"),
+                byKind: t("pulse.byKind"),
+                example: t("pulse.example"),
+                pause: t("pulse.pause"),
+                tableCaption: t("pulse.tableCaption"),
+                weekHeader: t("pulse.weekHeader"),
+                actionsHeader: t("pulse.actionsHeader"),
+              }}
+            />
+          </Card>
         </Section>
       ) : null}
 

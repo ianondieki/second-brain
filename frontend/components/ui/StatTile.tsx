@@ -30,9 +30,9 @@ export function StatTile({ label, value, meta, spark, href, className, ...rest }
       {meta ? <span className="mt-2 text-sm text-ink-soft">{meta}</span> : null}
     </>
   );
-  const classes = cn("flex min-w-0 flex-col rounded-panel border border-line bg-field p-4 sm:p-5", className);
+  const classes = cn("lit flex min-w-0 flex-col rounded-panel border border-line bg-field p-4 shadow-card sm:p-5", className);
   return href ? (
-    <Link href={href} className={cn(classes, "no-underline hover:border-accent-line")} {...rest}>
+    <Link href={href} className={cn(classes, "no-underline transition-[border-color,box-shadow,transform] duration-(--motion-fast) hover:-translate-y-0.5 hover:border-accent-line hover:shadow-overlay motion-reduce:transform-none")} {...rest}>
       {body}
     </Link>
   ) : (

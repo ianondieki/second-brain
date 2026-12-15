@@ -38,16 +38,23 @@ export default async function CreditsPage() {
                       author: photo.author,
                       licence: photo.licence,
                       changes: t(photo.changes === "resized" ? "changes.resized" : "changes.croppedResized"),
-                      work: (chunks) => (
+                      work: (chunks) =>
+                        // A photograph the owner supplied has no public file page yet: its title stands as plain text.
+                        !photo.source_url ? (
+                          <>{chunks}</>
+                        ) : (
                         <a href={photo.source_url} rel="noopener" className="font-semibold text-ink underline decoration-1 underline-offset-2 hover:decoration-2">
                           {chunks}
                         </a>
-                      ),
-                      deed: (chunks) => (
+                        ),
+                      deed: (chunks) =>
+                        !photo.licence_url ? (
+                          <>{chunks}</>
+                        ) : (
                         <a href={photo.licence_url} rel="license noopener" className="text-ink underline decoration-1 underline-offset-2 hover:decoration-2">
                           {chunks}
                         </a>
-                      ),
+                        ),
                     })}
                   </p>
                 </div>

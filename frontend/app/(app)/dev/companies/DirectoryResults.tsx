@@ -53,6 +53,8 @@ export function DirectoryResults(props: ResultsProps) {
           // The count is the section's whole only when the list is: one page, no page before it or after it.
           counted={!filters.cursor && !page.next_cursor}
           first={index === 0}
+          // The cards the page drew above this section: its photographs carry on from theirs.
+          start={page.groups.slice(0, index).reduce((n, g) => n + g.orgs.length, 0)}
         />
       ))}
       {filters.cursor || page.next_cursor ? (
@@ -72,8 +74,8 @@ export function DirectoryResults(props: ResultsProps) {
 /**
  * One niche's organisations (AC-DIR-6): a Section titled with the niche's two-level name (the parent niche quieter,
  * in the same line: no label above it) and, when the whole list is on this one page (`counted`), how many
- * organisations it holds (a paged list would count only this page's), then the organisations as cards, two across
- * from 640 px, each card three rows the grid shares (subgrid). The section picks the cards' bands (bands.ts): each
+ * organisations it holds (a paged list would count only this page's), then the organisations as one column of
+ * horizontal cards (the photograph left from 640 px, the words and the call to act right). The section picks the cards' bands (bands.ts): each
  * card its own county's photographs in turn, the crop cycling.
  */
 function Group({
@@ -81,21 +83,23 @@ function Group({
   filters,
   counted,
   first,
+  start,
 }: {
   group: DirectoryGroup;
   filters: DirectoryFilters;
   counted: boolean;
   first: boolean;
+  start: number;
 }) {
   const t = useTranslations("companies");
-  const bands = sectionBands(group.orgs, group.niche?.slug);
+  const bands = sectionBands(group.orgs, group.niche?.slug, start);
   return (
     <Section
       title={group.niche ? <NicheTitle label={group.niche.label} /> : t("noNiche")}
       description={counted ? t("groupCount", { count: group.orgs.length }) : undefined}
       data-niche={group.niche?.slug ?? "none"}
     >
-      <ul className="grid grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2">
+      <ul className="grid grid-cols-1 gap-4">
         {group.orgs.map((org, index) => (
           <OrgTile
             key={org.id}
